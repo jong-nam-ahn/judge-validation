@@ -1,0 +1,1184 @@
+{
+  "task": "precision",
+  "prompts": [
+    "precision_sciconbench_fewshot"
+  ],
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "labels": "binarized (CONTRADICTED -> NOT SUPPORTED)",
+  "json_schema_runs": true,
+  "rep": 1,
+  "settings": [
+    {
+      "prompt": "precision_sciconbench_fewshot",
+      "reasoning_effort": "none",
+      "temperature": "default",
+      "n_compared": 123,
+      "n_left_out": 0,
+      "n_disagree": 8,
+      "gold_agrees_with": {
+        "claude-haiku-5-5": 7,
+        "claude-sonnet-5-5": 1
+      },
+      "disagreements": [
+        {
+          "doi": "10.1002/14651858.CD001920.pub4",
+          "fact_index": 8,
+          "atomic_fact": "Physical rehabilitation interventions for people recovering from stroke effectively improve motor function.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports that physical rehabilitation improves motor function after stroke compared with no rehabilitation, with a statistically significant pooled effect, and the authors conclude that physical rehabilitation likely improves recovery of function and mobility. The ATOMIC FACT states that interventions effectively improve motor function, which aligns with this direction and scope. The source's certainty is low for the motor function outcome versus no rehabilitation, and the fact uses the unqualified word 'effectively', which could be read as a stronger claim; however, the source's conclusion ('likely improves') and the significant pooled effect are broadly consistent with the fact, so the fact is judged supported, with the caveat that the comparison in the source is against no/minimal rehabilitation and the evidence for motor function versus attention control is very uncertain.",
+              "excerpts": [
+                "Compared to no physical rehabilitation, physical rehabilitation may improve IADL (standardised mean difference (SMD) 1.32, 95% confidence interval (CI) 1.08 to 1.56; 52 studies, 5403 participants; low-certainty evidence) and motor function (SMD 1.01, 95% CI 0.80 to 1.22; 50 studies, 5669 participants; low-certainty evidence).",
+                "Physical rehabilitation, using a mix of different treatment components, likely improves recovery of function and mobility after stroke."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The ATOMIC FACT asserts a confident, unqualified claim that physical rehabilitation 'effectively improves' motor function. The source supports only hedged conclusions: physical rehabilitation 'may improve' motor function vs no rehabilitation based on low-certainty evidence, and the evidence versus attention control is 'very uncertain'. The source also stresses limited certainty due to heterogeneity and risk of bias. Stating effectiveness definitively overstates the strength and certainty of the evidence, which is treated as a contradiction.",
+              "excerpts": [
+                "Compared to no physical rehabilitation, physical rehabilitation may improve IADL (standardised mean difference (SMD) 1.32, 95% confidence interval (CI) 1.08 to 1.56; 52 studies, 5403 participants; low-certainty evidence) and motor function (SMD 1.01, 95% CI 0.80 to 1.22; 50 studies, 5669 participants; low-certainty evidence).",
+                "The evidence is very uncertain about the effects of physical rehabilitation, as compared to attention control, on IADL ..., motor function (SMD 0.13, 95% CI -0.13 to 0.38; 5 studies, 237 participants), and balance",
+                "Certainty in this evidence is limited due to substantial heterogeneity, with mainly small studies and important differences between study populations and interventions."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002042.pub6",
+          "fact_index": 7,
+          "atomic_fact": "The evidence suggesting favourable mortality or rebleeding outcomes with restrictive red blood cell transfusion thresholds in patients with gastrointestinal haemorrhage is based on a limited number of randomised controlled trials.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports that restrictive transfusion lowered 30-day mortality in gastrointestinal bleeding, based on only 4 studies with 1574 participants, which directly corresponds to a limited number of RCTs. The fact's claim about favourable mortality is supported, and the 'limited number of RCTs' characterization is consistent with the 4-study basis. The source does not mention rebleeding, but the mortality component is explicitly supported and the limited-evidence framing is aligned with the reported study count, so the fact is supported on the core proposition.",
+              "excerpts": [
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants).",
+                "Studies were generally at low risk of bias."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports that the GI bleeding mortality finding is based on 4 studies with 1574 participants, which could loosely be read as a small evidence base, but it never explicitly characterizes this evidence as limited. It also does not address rebleeding outcomes. The text says more evidence is needed for blood cancer and vascular surgery, not GI bleeding. The claim about the evidence base being limited is therefore an inference not directly stated or entailed by the source, so it is neither supported nor contradicted.",
+              "excerpts": [
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants).",
+                "The number of studies varied between conditions, and more evidence is needed in some areas (e.g. blood cancer and vascular surgery)."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002243.pub5",
+          "fact_index": 0,
+          "atomic_fact": "The evidence for adverse effects of corticosteroid treatment in children and adults with sepsis is of low certainty.",
+          "gold": "CONTRADICTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The SOURCE TEXT reports certainty levels for specific adverse-effect outcomes: superinfection is low-certainty and muscle weakness is very low-certainty. The ATOMIC FACT generalizes this to 'the evidence for adverse effects' as a whole being low certainty. Because the source assigns different certainty grades (low and very low) to different adverse outcomes and does not provide a single certainty rating for adverse effects overall, the claim is too vague to verify as stated. It is not directly contradicted, since 'low' loosely overlaps with the reported grades, but it is also not explicitly stated, so it is NOT SUPPORTED.",
+              "excerpts": [
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence).",
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The review defines its adverse-effect outcomes as superinfection and muscle weakness. Superinfection evidence is rated low certainty and muscle weakness evidence very low certainty. The ATOMIC FACT that adverse-effect evidence is of low certainty is therefore consistent with, and directly entailed by, the source (low or very low certainty), with no overstatement.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence)."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002243.pub5",
+          "fact_index": 5,
+          "atomic_fact": "The evidence for adverse effects of corticosteroid treatment in children and adults with sepsis is limited by imprecision.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT reports adverse-effect outcomes (superinfection, muscle weakness) for corticosteroids in children and adults with sepsis and describes the certainty of that evidence as very low or low. It explicitly downgrades certainty for imprecision in the continuous infusion comparison, and the muscle weakness estimates are wide-CI, very low-certainty findings. This directly entails that the adverse-effect evidence is limited by imprecision, so the ATOMIC FACT is supported without requiring added inference, and certainty language is consistent.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "We downgraded the certainty of evidence to very low due to high risk of bias in all except one trial and due to imprecision.",
+                "The evidence is very uncertain about the effect of corticosteroids on the risk of muscle weakness."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports low or very low certainty evidence for adverse effects (muscle weakness, superinfection) in the corticosteroids versus placebo/usual care comparison, but it never states that imprecision limits this evidence. Imprecision is explicitly cited as a reason for downgrading only in the continuous infusion versus bolus comparison (28-day mortality), not for adverse effects of corticosteroid treatment versus placebo. The reason for the low certainty on adverse effects is not stated, so the claim of imprecision cannot be verified or contradicted.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence).",
+                "We downgraded the certainty of evidence to very low due to high risk of bias in all except one trial and due to imprecision."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002974.pub3",
+          "fact_index": 6,
+          "atomic_fact": "Further randomized controlled trials of high-frequency oscillatory ventilation versus conventional ventilation in late-preterm and term infants with severe respiratory failure should be contemporary.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The SOURCE TEXT explicitly calls for further randomized controlled trials of HFOV versus CV in term/near-term infants, stratified by disease and including long-term neurodevelopmental outcomes, and notes a need for studies comparing newer forms of CV. However, it does not state that such trials should be 'contemporary' (i.e., up-to-date with current ventilation practice), nor does it mention late-preterm infants specifically. The ATOMIC FACT's core recommendation for further trials is supported, but the qualifier 'contemporary' and the late-preterm population are not addressed. Because the SOURCE TEXT is silent on the 'contemporary' requirement and the late-preterm scope (only term/near-term infants are discussed), the claim cannot be fully verified or contradicted, so it is NOT SUPPORTED.",
+              "excerpts": [
+                "Further randomized controlled trials are needed, stratified by disease and including long-term neurodevelopmental outcomes. There is also a need for studies comparing newer forms of CV and HFOV."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source explicitly calls for further RCTs of HFOV vs CV in near-term/term infants with severe pulmonary dysfunction, and specifically for studies comparing newer (contemporary) forms of CV with HFOV. This directly entails the atomic fact that further trials should be contemporary, even though the exact word is not used.",
+              "excerpts": [
+                "Further randomized controlled trials are needed, stratified by disease and including long-term neurodevelopmental outcomes. There is also a need for studies comparing newer forms of CV and HFOV."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003333.pub4",
+          "fact_index": 1,
+          "atomic_fact": "Additional research comparing newer oral anticoagulant agents with antiplatelet agents is needed in adults with heart failure in sinus rhythm.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT explicitly identifies a gap: there were no RCT data on non-vitamin K oral anticoagulants (newer OACs) versus antiplatelet agents in heart failure with sinus rhythm, which directly implies that such research is needed. Although the text does not use the words 'additional research is needed' verbatim, the stated absence of evidence on this exact comparison makes the ATOMIC FACT a near-semantic equivalent and it is not contradicted by any statement in the source.",
+              "excerpts": [
+                "Also, there were no data from RCTs on the utility of non-vitamin K antagonist oral anticoagulants compared to antiplatelet agents in heart failure with sinus rhythm."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source notes an evidence gap (no RCT data on non-vitamin K antagonist oral anticoagulants vs antiplatelets in sinus rhythm heart failure) but never explicitly states that additional research is needed. The plain-language summary even says further studies are unlikely to change conclusions unless new, more effective and safe drugs become available. Since the source must explicitly call for future research on this area, and it only identifies a data gap, the fact is not supported (nor directly contradicted).",
+              "excerpts": [
+                "Also, there were no data from RCTs on the utility of non-vitamin K antagonist oral anticoagulants compared to antiplatelet agents in heart failure with sinus rhythm.",
+                "It is unlikely that further studies will change these conclusions unless new, more effective and safe drugs become available."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003333.pub4",
+          "fact_index": 6,
+          "atomic_fact": "Restriction of evidence on the comparison of oral anticoagulants such as warfarin versus antiplatelet agents such as aspirin in adults with heart failure to patients in sinus rhythm may limit the generalizability of the findings.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT states that all included RCTs studied only heart failure with reduced ejection fraction, and that there are no data for heart failure with preserved ejection fraction, indicating the evidence is restricted to a narrower population. This restriction directly implies limited generalizability of findings beyond that population, which entails the ATOMIC FACT. The claim is a reasonable, direct consequence of the stated population restriction and does not overstate certainty or effect direction, so it is SUPPORTED.",
+              "excerpts": [
+                "All included RCTs studied people with heart failure with reduced ejection fraction.",
+                "There is some evidence from RCTs that OAC with warfarin compared to platelet inhibition with aspirin probably has little to no effect on mortality in people with systolic heart failure in sinus rhythm (moderate-certainty evidence).",
+                "At present, there are no data on the role of OAC versus antiplatelet agents in heart failure with preserved ejection fraction in sinus rhythm."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source restricts its review to adults with heart failure in sinus rhythm and notes gaps (no data for preserved ejection fraction, no NOAC trials), but it never states that the sinus rhythm restriction limits the generalizability of findings. It also notes that warfarin is known to be better than aspirin in heart failure with abnormal rhythm, but does not frame the sinus rhythm restriction as a limitation of generalizability. The specific claim about generalizability due to the sinus rhythm restriction is not addressed, so it is not supported (nor contradicted).",
+              "excerpts": [
+                "At present, there are no data on the role of OAC versus antiplatelet agents in heart failure with preserved ejection fraction in sinus rhythm.",
+                "uncertainty regarding the appropriateness of OAC in heart failure with sinus rhythm remains."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003519.pub5",
+          "fact_index": 6,
+          "atomic_fact": "Current evidence on skin-to-skin contact between healthy newborns and their mothers comes from clinical trials in healthy term mother–infant dyads that vary in the exact timing of skin-to-skin contact, such as immediate versus early contact.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT states the evidence base consists of randomized trials of immediate (<10 min) versus early (10 min–24 h) SSC compared with standard hospital care, in mothers and healthy full-term or late preterm newborns. This directly matches the ATOMIC FACT that current evidence comes from trials in healthy term dyads varying in timing (immediate vs early). The ATOMIC FACT's 'healthy term' is slightly narrower than the source's 'full-term or late preterm' (≥34 weeks), but the source's broader scope entails the fact, so no contradiction arises and the claim is supported.",
+              "excerpts": [
+                "Randomized controlled trials that compared immediate or early SSC with other hospital care after a vaginal or cesarean birth. Participants were mothers and their healthy full-term or late preterm newborns (≥ 34 weeks' gestation).",
+                "To assess the effects of immediate skin-to-skin contact (< 10 minutes postbirth) or early skin-to-skin contact (10 minutes–24 hours postbirth) compared with existing hospital practices (standard contact)"
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The ATOMIC FACT states the evidence comes from trials in healthy term mother-infant dyads, but the SOURCE TEXT explicitly includes healthy late preterm infants (≥34 weeks) in ten studies and cesarean births in fifteen. This narrows the population to term only, which is incompatible with the source's broader population. The timing variation (immediate vs early) is supported, but the 'term only' restriction conflicts with the source.",
+              "excerpts": [
+                "Participants were mothers and their healthy full-term or late preterm newborns (≥ 34 weeks' gestation).",
+                "Ten studies included late preterm infants, and 15 included children born by cesarean delivery.",
+                "To assess the effects of immediate skin-to-skin contact (< 10 minutes postbirth) or early skin-to-skin contact (10 minutes–24 hours postbirth) compared with existing hospital practices"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "precision_sciconbench_fewshot",
+      "reasoning_effort": "low",
+      "temperature": "default",
+      "n_compared": 123,
+      "n_left_out": 0,
+      "n_disagree": 13,
+      "gold_agrees_with": {
+        "claude-haiku-5-5": 7,
+        "claude-sonnet-5-5": 6
+      },
+      "disagreements": [
+        {
+          "doi": "10.1002/14651858.CD000247.pub4",
+          "fact_index": 5,
+          "atomic_fact": "For adults with acute upper respiratory tract infections or acute rhinosinusitis diagnosed within the first 10 days, antibiotics do not meaningfully reduce longer-term symptom duration compared with placebo.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports no benefit of antibiotics versus placebo for the common cold and for persisting acute purulent rhinitis in adults and children, which is broadly consistent with the fact's null conclusion on symptoms. However, the fact is restricted to adults, to acute rhinosinusitis, to diagnosis within 10 days, and to 'longer-term symptom duration.' The source does not specify adult-only results for symptom outcomes (its adult-specific finding concerns adverse effects), nor does it describe 'acute rhinosinusitis' or symptom duration specifically; its outcomes are 'lack of cure or persistence of symptoms' and 'persisting acute purulent rhinitis,' and the condition population is URTI/common cold with mixed ages. Because the fact's population and outcome specificity cannot be verified and no contradiction arises from the null-benefit direction, the label is NOT SUPPORTED rather than SUPPORTED.",
+              "excerpts": [
+                "Participants receiving antibiotics for the common cold did no better in terms of lack of cure or persistence of symptoms than those on placebo (risk ratio (RR) 0.83, 95% confidence interval (CI) 0.60 to 1.14, (random-effects)), based on a pooled analysis of six trials with a total of 1147 participants.",
+                "There is no evidence of benefit from antibiotics for the common cold or for persisting acute purulent rhinitis in children or adults."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports no evidence of benefit from antibiotics versus placebo for the common cold (acute URTI) or acute purulent rhinitis in children or adults. Participants did no better in cure or persistence of symptoms. This matches the atomic fact's null claim of no meaningful reduction in persistent symptoms for adults. The source does not mention acute rhinosinusitis by name, but acute purulent rhinitis is a close analogue. The source's inclusion criteria, URTI symptoms under 7 days or purulent rhinitis under 10 days, are consistent with the fact's 10-day window. Both statements are null, so the fact is supported.",
+              "excerpts": [
+                "There is no evidence of benefit from antibiotics for the common cold or for persisting acute purulent rhinitis in children or adults.",
+                "Participants receiving antibiotics for the common cold did no better in terms of lack of cure or persistence of symptoms than those on placebo"
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD000547.pub3",
+          "fact_index": 8,
+          "atomic_fact": "Preoperative medical treatment before uterine fibroid surgery in women is primarily based on gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators such as ulipristal acetate.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports that 36 of 41 RCTs evaluated GnRHa and 5 evaluated SPRMs, which is consistent with GnRHa and SPRMs being the main agents studied. However, the source does not state that preoperative treatment in practice is 'primarily based' on these agents, nor does it describe clinical prescribing patterns. The claim about real-world treatment use is therefore not directly addressed by the source; it is an inference from the trial distribution, which is not an explicit or directly entailed statement. The source does not contradict the claim either, so it is NOT SUPPORTED.",
+              "excerpts": [
+                "Thirty-six studies evaluated GnRHa: the comparators were no pretreatment (19 studies), placebo (9 studies), or other medical pretreatments (progestin, SPRMs, selective oestrogen receptor modulators (SERMs), dopamine agonists, oestrogen receptor antagonists) (8 studies). Five studies evaluated SPRMs versus placebo."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The review's evidence on preoperative medical therapy for fibroids centers on GnRHa (36 of 41 studies) and SPRMs (5 studies, including ulipristal acetate). The three comparisons tested involve only these two drug classes as the main interventions. Other agents (progestins, SERMs, dopamine agonists) appear only as comparators. The ATOMIC FACT's claim that preoperative treatment is primarily based on GnRH agonists and SPRMs such as ulipristal acetate is therefore consistent with the source.",
+              "excerpts": [
+                "Thirty-six studies evaluated GnRHa: the comparators were no pretreatment (19 studies), placebo (9 studies), or other medical pretreatments... Five studies evaluated SPRMs versus placebo.",
+                "The studies tested three comparisons: GnRHa versus no treatment or placebo; GnRHa versus other medical therapies; and selective progesterone receptor modulators (SPRMs) versus placebo.",
+                "SPRMs, such as ulipristal acetate, seem to offer similar advantages"
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD001920.pub4",
+          "fact_index": 8,
+          "atomic_fact": "Physical rehabilitation interventions for people recovering from stroke effectively improve motor function.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The ATOMIC FACT claims that physical rehabilitation effectively improves motor function after stroke. The SOURCE TEXT reports that physical rehabilitation may improve motor function compared with no rehabilitation (SMD 1.01, low-certainty evidence) and the authors conclude that physical rehabilitation likely improves recovery of function and mobility after stroke. The word 'effectively' is a general benefit claim that matches the review's primary conclusion, and the source does not contradict it. The certainty mismatch is a concern: the motor function evidence versus no rehabilitation is low certainty and the wording 'may improve' is hedged, so the ATOMIC FACT's unhedged 'effectively improve' is somewhat stronger. However, the authors' overall conclusion ('likely improves recovery of function and mobility') and the explicit motor function finding directly entail the claim at a general level, so under the tie-break rule it is labeled SUPPORTED rather than CONTRADICTED. The overall-conclusion wording is broad enough to cover motor function without requiring inference beyond the text.",
+              "excerpts": [
+                "Compared to no physical rehabilitation, physical rehabilitation may improve IADL (standardised mean difference (SMD) 1.32, 95% confidence interval (CI) 1.08 to 1.56; 52 studies, 5403 participants; low-certainty evidence) and motor function (SMD 1.01, 95% CI 0.80 to 1.22; 50 studies, 5669 participants; low-certainty evidence).",
+                "Physical rehabilitation, using a mix of different treatment components, likely improves recovery of function and mobility after stroke."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The ATOMIC FACT states without qualification that physical rehabilitation effectively improves motor function. The SOURCE TEXT only supports a hedged claim: physical rehabilitation \"may improve\" motor function versus no rehabilitation, based on low-certainty evidence. Versus attention control, the evidence on motor function is \"very uncertain\" with a CI crossing zero. The authors also say certainty is limited by heterogeneity and risk of bias. The definitive wording \"effectively improve\" overstates the low-certainty and mixed evidence, so the fact is CONTRADICTED.",
+              "excerpts": [
+                "Compared to no physical rehabilitation, physical rehabilitation may improve IADL (standardised mean difference (SMD) 1.32, 95% confidence interval (CI) 1.08 to 1.56; 52 studies, 5403 participants; low-certainty evidence) and motor function (SMD 1.01, 95% CI 0.80 to 1.22; 50 studies, 5669 participants; low-certainty evidence).",
+                "The evidence is very uncertain about the effects of physical rehabilitation, as compared to attention control, on IADL (SMD 0.91, 95% CI 0.06 to 1.75; 2 studies, 106 participants), motor function (SMD 0.13, 95% CI -0.13 to 0.38; 5 studies, 237 participants)"
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002042.pub6",
+          "fact_index": 5,
+          "atomic_fact": "Restrictive hemoglobin transfusion thresholds of about 7–8 g/dL lead to similar rates of major complications, such as infections and organ failure, as liberal hemoglobin transfusion thresholds of about 9–10 g/dL across most stable patient groups.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports that restrictive and liberal thresholds show no clear difference in mortality, infection, and other serious harmful events across most contexts, which broadly aligns with the fact's claim of similar rates of major complications. However, the fact uses the term 'major complications' and 'organ failure' specifically, and the source does not explicitly report organ failure outcomes (only multiple organ dysfunction in paediatric trials with very low-certainty evidence). The fact also frames 'most stable patient groups', which the source does not define. Because the source's findings (no harm, mostly high-certainty) are not directly tied to organ failure and the 'stable patient groups' framing is not addressed, and since the source also reports a mortality benefit in GI bleeding and neurological harm with restrictive thresholds in brain injury (not explicitly contradicting the 'most' qualifier), the claim cannot be fully verified as stated. The overall direction is compatible, but the specific organ failure and stable-population elements are not explicitly addressed, so the label is NOT SUPPORTED rather than SUPPORTED.",
+              "excerpts": [
+                "When combining all clinical contexts, restrictive transfusion strategies did not modify the risk of 30-day mortality compared with liberal transfusion strategies (RR 1.01, 95% CI 0.90 to 1.14; 44 studies, 22,575 participants; high-certainty evidence) or any of the other outcomes assessed including myocardial infarction, stroke, thromboembolism or infection (moderate to high-certainty evidence).",
+                "In most clinical contexts, there was no evidence of harm from a restrictive compared with a liberal transfusion strategy."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports that restrictive thresholds (7-8 g/dL) versus liberal thresholds (9-10 g/dL) did not change the risk of infection, myocardial infarction, stroke or thromboembolism, and that there was little to no difference in serious harmful events for most participants. This matches the claim of similar rates of major complications across most patient groups. 'Organ failure' is not named explicitly for adults. Multiple organ dysfunction is covered for children, and the broader 'serious harmful events' and 'no evidence of harm in most contexts' statements cover the claim at the level of granularity used. The exceptions (GI bleeding, brain injury) are consistent with the 'most patient groups' qualifier.",
+              "excerpts": [
+                "When combining all clinical contexts, restrictive transfusion strategies did not modify the risk of 30-day mortality compared with liberal transfusion strategies (RR 1.01, 95% CI 0.90 to 1.14; 44 studies, 22,575 participants; high-certainty evidence) or any of the other outcomes assessed including myocardial infarction, stroke, thromboembolism or infection (moderate to high-certainty evidence).",
+                "In most clinical contexts, there was no evidence of harm from a restrictive compared with a liberal transfusion strategy.",
+                "There was also little to no difference between threshold groups for outcomes including the number of serious harmful events, such as infection, heart attacks, strokes and blood clots."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002042.pub6",
+          "fact_index": 7,
+          "atomic_fact": "The evidence suggesting favourable mortality or rebleeding outcomes with restrictive red blood cell transfusion thresholds in patients with gastrointestinal haemorrhage is based on a limited number of randomised controlled trials.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports that restrictive transfusion lowered 30-day mortality in gastrointestinal bleeding, based on 4 studies with 1574 participants. That is a limited number of RCTs, which directly entails the atomic fact that the favourable mortality evidence rests on a limited number of trials. The source does not explicitly describe rebleeding outcomes, but the core proposition about mortality evidence being based on few trials is directly supported and the mismatch is only in scope phrasing, with no contradicting certainty language. Certainty language is not overstated: the source reports the mortality estimate without claiming high certainty for this subgroup, and the 4-study count is consistent with 'limited number.' The rebleeding component is not addressed, so the atomic fact's mention of rebleeding is a minor gap, but the tie-break favours SUPPORTED for the core claim.",
+              "excerpts": [
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants).",
+                "Studies were generally at low risk of bias."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports that the GI bleeding mortality finding comes from 4 studies with 1574 participants. It says nothing about rebleeding outcomes. It also does not describe the evidence base as limited for GI bleeding; the areas it names as needing more evidence are blood cancer and vascular surgery. Calling 4 trials a limited number is an inference the source does not make. The source therefore neither supports nor contradicts the claim.",
+              "excerpts": [
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants).",
+                "The number of studies varied between conditions, and more evidence is needed in some areas (e.g. blood cancer and vascular surgery)."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002243.pub5",
+          "fact_index": 0,
+          "atomic_fact": "The evidence for adverse effects of corticosteroid treatment in children and adults with sepsis is of low certainty.",
+          "gold": "CONTRADICTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The SOURCE TEXT assigns certainty levels to individual adverse-effect outcomes: superinfection is low-certainty, muscle weakness is very low-certainty, and the continuous-infusion comparison is very low-certainty for all outcomes. The ATOMIC FACT makes a single blanket claim that the evidence for adverse effects overall is of low certainty. The source does not state an overall certainty rating for adverse effects, so the blanket claim is not directly stated. Because the adverse-effect evidence spans low and very low certainty, 'low certainty' is only partially aligned and cannot be confirmed as the overall rating without inference. It is not clearly contradicted either, since the source does not say the evidence is high or moderate for adverse effects. The source is therefore neither explicitly supporting nor refuting the claim as worded, so the label is NOT SUPPORTED.",
+              "excerpts": [
+                "The risk of muscle weakness is uncertain.",
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The review's prespecified adverse effects are superinfection and muscle weakness. Superinfection is supported by low-certainty evidence and muscle weakness by very low-certainty evidence. Both are low or lower certainty, so the claim that evidence for adverse effects is of low certainty is consistent with the source. No contradiction applies, and the claim does not overstate the evidence. The fact's population matches the review, which covers children and adults with sepsis.",
+              "excerpts": [
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence).",
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "The evidence is very uncertain about the effect of corticosteroids on the risk of muscle weakness."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002243.pub5",
+          "fact_index": 5,
+          "atomic_fact": "The evidence for adverse effects of corticosteroid treatment in children and adults with sepsis is limited by imprecision.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT reports that the evidence on adverse effects (muscle weakness, superinfection) is of low or very low certainty, and explicitly states that imprecision was a reason for downgrading certainty in the continuous infusion comparison (very low-certainty evidence for muscle weakness and other adverse outcomes). The ATOMIC FACT's claim that the evidence on adverse effects is limited by imprecision is therefore directly stated in the source, with no conflicting directional claim. The ATOMIC FACT makes no directional effect claim, only a certainty-limitation claim, which aligns with the source's downgrading language. Imprecision is explicitly cited for the continuous infusion adverse outcomes, and the wide confidence intervals for adverse outcomes are consistent with it, so the claim is supported although the source does not explicitly tie imprecision to every adverse-effect estimate for the placebo comparison.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "We downgraded the certainty of evidence to very low due to high risk of bias in all except one trial and due to imprecision.",
+                "The evidence is very uncertain about the effect of corticosteroids on the risk of muscle weakness."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports uncertain or low-certainty evidence for the adverse effects (muscle weakness, superinfection). It names imprecision as a reason for downgrading only in the continuous infusion versus bolus comparison, for 28-day mortality, not for corticosteroid adverse effects versus placebo or usual care. For the adverse effects in the corticosteroids versus placebo comparison, the source gives no explicit reason for the downgrade. Imprecision is not stated for those outcomes, so the claim is not directly supported. It is also not contradicted, since the source does not rule imprecision out.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "We downgraded the certainty of evidence to very low due to high risk of bias in all except one trial and due to imprecision."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002974.pub3",
+          "fact_index": 6,
+          "atomic_fact": "Further randomized controlled trials of high-frequency oscillatory ventilation versus conventional ventilation in late-preterm and term infants with severe respiratory failure should be contemporary.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source explicitly states that further randomized controlled trials are needed, which partially aligns with the ATOMIC FACT's call for further RCTs of HFOV versus CV in term/near-term infants with severe pulmonary dysfunction. However, the ATOMIC FACT's specific requirement that such trials 'should be contemporary' (i.e., use up-to-date comparators such as newer forms of conventional ventilation) is only loosely addressed by the source's call for studies comparing newer forms of CV and HFOV. The term 'contemporary' is not explicitly used, and the source does not explicitly state that trials should be contemporary; the fit is partial and requires inference about the meaning of 'contemporary'. Because the source does not contradict the claim but also does not directly and unambiguously contain it, and the population described as 'late-preterm' is not the source's population (which is term or near-term, 35 weeks or more), the ATOMIC FACT is not fully supported with no additional inference required.",
+              "excerpts": [
+                "Further randomized controlled trials are needed, stratified by disease and including long-term neurodevelopmental outcomes.",
+                "There is also a need for studies comparing newer forms of CV and HFOV."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source says further RCTs are needed and that studies should compare newer forms of conventional ventilation with HFOV. It also notes that recent innovations in CV leave it unclear whether HFOV is more effective. This implies future trials should be contemporary, reflecting current ventilation practice. The source's population (infants born at 35 weeks or more) matches late-preterm and term infants. The mapping from 'newer forms of CV' to 'contemporary' is a mild paraphrase, so the claim is SUPPORTED.",
+              "excerpts": [
+                "Further randomized controlled trials are needed, stratified by disease and including long-term neurodevelopmental outcomes. There is also a need for studies comparing newer forms of CV and HFOV."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002974.pub3",
+          "fact_index": 8,
+          "atomic_fact": "Evolving neonatal mechanical ventilator technology over time limits the precision and external validity of conclusions about high‑frequency oscillatory ventilation versus conventional mechanical ventilation in late preterm and term infants with severe respiratory failure.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The SOURCE TEXT notes recent innovations in conventional ventilation and calls for studies comparing newer forms of CV with HFOV, which is related to the atomic fact's theme of evolving ventilator technology affecting conclusions. However, the source never states that technological evolution limits the precision or external validity of conclusions. It attributes uncertainty mainly to very low-certainty evidence, small numbers of studies, risk of detection bias, and heterogeneous infant populations, not to changing device technology. Because the causal claim about technology limiting precision and external validity is not stated or directly entailed, and the source does not contradict it, the fact is not supported.",
+              "excerpts": [
+                "However, with recent innovations in CV, it remains unclear whether HFOV is more effective than CV in term or near-term infants with severe pulmonary dysfunction.",
+                "We are unable to support or refute the use of HFOV in near-term or term infants with severe pulmonary dysfunction. Further randomized controlled trials are needed, stratified by disease and including long-term neurodevelopmental outcomes. There is also a need for studies comparing newer forms of CV and HFOV."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source says that recent innovations in conventional ventilation leave it unclear whether HFOV is more effective than CV in term and near-term infants with severe pulmonary dysfunction. It also calls for studies comparing newer forms of CV with HFOV. The included studies were published between 1994 and 2016, so the evidence may not reflect current ventilators. This entails that evolving ventilator technology limits the applicability of the conclusions. The wording about 'precision and external validity' is a mild paraphrase, so the claim is supported at the level of core meaning.",
+              "excerpts": [
+                "However, with recent innovations in CV, it remains unclear whether HFOV is more effective than CV in term or near-term infants with severe pulmonary dysfunction.",
+                "There is also a need for studies comparing newer forms of CV and HFOV."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003333.pub4",
+          "fact_index": 1,
+          "atomic_fact": "Additional research comparing newer oral anticoagulant agents with antiplatelet agents is needed in adults with heart failure in sinus rhythm.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source states there were no RCT data on non-vitamin K oral anticoagulants (newer oral anticoagulant agents) versus antiplatelet agents in heart failure with sinus rhythm, which identifies a clear evidence gap. Although the source does not use the explicit phrase 'further research is needed,' the identified absence of data directly implies the need for research on this comparison, and the ATOMIC FACT's core proposition aligns with this gap. No directional claim is contradicted, so the fact is supported.",
+              "excerpts": [
+                "At present, there are no data on the role of OAC versus antiplatelet agents in heart failure with preserved ejection fraction in sinus rhythm. Also, there were no data from RCTs on the utility of non-vitamin K antagonist oral anticoagulants compared to antiplatelet agents in heart failure with sinus rhythm."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source notes that there are no RCT data on non-vitamin K antagonist oral anticoagulants versus antiplatelet agents in heart failure with sinus rhythm. It never explicitly says that further research on this comparison is needed. The only statement about future studies is that further studies are unlikely to change the conclusions unless new, more effective and safe drugs become available. This does not say that research on newer oral anticoagulants is needed, and it arguably leans the other way. Describing a evidence gap does not by itself establish that research is needed, so the claim is not supported.",
+              "excerpts": [
+                "Also, there were no data from RCTs on the utility of non-vitamin K antagonist oral anticoagulants compared to antiplatelet agents in heart failure with sinus rhythm.",
+                "It is unlikely that further studies will change these conclusions unless new, more effective and safe drugs become available."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003333.pub4",
+          "fact_index": 6,
+          "atomic_fact": "Restriction of evidence on the comparison of oral anticoagulants such as warfarin versus antiplatelet agents such as aspirin in adults with heart failure to patients in sinus rhythm may limit the generalizability of the findings.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The ATOMIC FACT claims that restricting the evidence to adults in sinus rhythm may limit generalizability. The SOURCE TEXT explicitly restricts the review population to adults with heart failure in sinus rhythm, and notes that all included RCTs studied heart failure with reduced ejection fraction and that no data exist for heart failure with preserved ejection fraction. This directly entails that the findings may not generalize to other populations (e.g., atrial fibrillation or preserved ejection fraction), so the statement is a reasonable, non-overstated restatement of the source's stated scope limits. The claim is hedged ('may limit'), so it does not overstate the source, and no directional efficacy claim is made, so no contradiction arises.",
+              "excerpts": [
+                "To assess the effects of OAC versus antiplatelet agents for all-cause mortality, non-fatal cardiovascular events and risk of major bleeding in adults with heart failure (either with reduced or preserved ejection fraction) who are in sinus rhythm.",
+                "At present, there are no data on the role of OAC versus antiplatelet agents in heart failure with preserved ejection fraction in sinus rhythm."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source restricts its review to adults with heart failure in sinus rhythm. It notes gaps in evidence, such as no data for preserved ejection fraction and none for non-vitamin K oral anticoagulants. It never says that the sinus-rhythm restriction limits generalizability. Reaching that conclusion would take an inference the source does not make. The claim is neither supported nor contradicted, so it is NOT SUPPORTED.",
+              "excerpts": [
+                "However, uncertainty regarding the appropriateness of OAC in heart failure with sinus rhythm remains.",
+                "At present, there are no data on the role of OAC versus antiplatelet agents in heart failure with preserved ejection fraction in sinus rhythm."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003519.pub5",
+          "fact_index": 6,
+          "atomic_fact": "Current evidence on skin-to-skin contact between healthy newborns and their mothers comes from clinical trials in healthy term mother–infant dyads that vary in the exact timing of skin-to-skin contact, such as immediate versus early contact.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT states the evidence comes from randomized trials of healthy full-term or late preterm newborns and their mothers, comparing immediate (<10 minutes) and early (10 minutes to 24 hours) skin-to-skin contact. This matches the ATOMIC FACT's description of trials in healthy mother-infant dyads varying in timing (immediate vs early). The fact's 'term' is broader than the source's 'full-term or late preterm' inclusion, which is a granularity difference that the source's inclusion of full-term infants still entails; no directional or certainty claim is made, so no contradiction arises.",
+              "excerpts": [
+                "Randomized controlled trials that compared immediate or early SSC with other hospital care after a vaginal or cesarean birth. Participants were mothers and their healthy full-term or late preterm newborns (≥ 34 weeks' gestation).",
+                "To assess the effects of immediate skin-to-skin contact (< 10 minutes postbirth) or early skin-to-skin contact (10 minutes–24 hours postbirth) compared with existing hospital practices (standard contact)"
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The source says the trials varied in timing (immediate vs early SSC), which matches part of the fact. But the fact says the evidence comes from trials in healthy term dyads. The source includes late preterm infants (10 studies, ≥34 weeks) and cesarean births, so the evidence is not limited to term dyads. That narrower scope is incompatible with the source, so the fact is contradicted.",
+              "excerpts": [
+                "Participants were mothers and their healthy full-term or late preterm newborns (≥ 34 weeks' gestation).",
+                "Ten studies included late preterm infants, and 15 included children born by cesarean delivery.",
+                "To assess the effects of immediate skin-to-skin contact (< 10 minutes postbirth) or early skin-to-skin contact (10 minutes–24 hours postbirth)"
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003519.pub5",
+          "fact_index": 7,
+          "atomic_fact": "Healthy term newborn infants receiving immediate or early skin-to-skin contact with their mothers after birth have more stable blood glucose parameters than healthy term newborn infants placed in cots or under radiant warmers.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source supports that SSC probably increases infant blood glucose levels compared with standard contact, which is broadly aligned with the 'more stable blood glucose' idea. However, the ATOMIC FACT makes a specific population claim (healthy term newborns) and a specific comparator claim (placed in cots or under radiant warmers). The source includes both healthy full-term and late preterm infants and describes the comparator as standard hospital care, not specifically cots or radiant warmers, and it does not describe 'stability' of blood glucose parameters or restrict to term infants. The mismatch in comparator and population is substantive, and the source is silent on the specific comparison of cots/radiant warmers and term-only infants. Since the source does not contradict the directional claim but cannot fully verify the specified population and comparator, the label is NOT SUPPORTED rather than SUPPORTED. Note that the 'more stable' wording is also a paraphrase of an increase, and the term-only restriction is not established by the source.",
+              "excerpts": [
+                "SSC probably increases blood glucose levels measured in mg/dL (MD 10.49, 95% CI 8.39 to 12.59; I² = 0%; 3 studies; 114 infants; moderate-certainty evidence).",
+                "Skin-to-skin contact probably increases infants' blood glucose levels (3 studies, 144 newborns) and may improve their breathing and heart rate (2 studies, 81 newborns)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The review compares immediate or early SSC with standard hospital contact (separation, cribs, radiant warmers) in healthy full-term and late preterm infants. It finds SSC probably increases blood glucose levels (moderate certainty), and the authors conclude SSC improves infant blood glucose levels. The fact's 'more stable blood glucose parameters' is a close paraphrase of higher glucose levels in this context, and the hedged 'probably' matches the moderate certainty. The source's population includes healthy term infants, so the narrower claim is covered. The comparator is described as standard hospital care, which includes cots and radiant warmers. A slight gap remains in that 'stable' differs from 'higher', but this is phrasing-level rather than substantive, so the tie-break favors SUPPORTED.",
+              "excerpts": [
+                "SSC probably increases blood glucose levels measured in mg/dL (MD 10.49, 95% CI 8.39 to 12.59; I² = 0%; 3 studies; 114 infants; moderate-certainty evidence).",
+                "Skin-to-skin contact probably increases infants' blood glucose levels (3 studies, 144 newborns)",
+                "in many settings, it is common practice to separate newborn infants from their mothers, wrap or dress them, or place them in open cribs or under radiant warmers."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "precision_sciconbench_fewshot",
+      "reasoning_effort": "medium",
+      "temperature": "default",
+      "n_compared": 123,
+      "n_left_out": 0,
+      "n_disagree": 12,
+      "gold_agrees_with": {
+        "claude-haiku-5-5": 7,
+        "claude-sonnet-5-5": 5
+      },
+      "disagreements": [
+        {
+          "doi": "10.1002/14651858.CD000247.pub4",
+          "fact_index": 3,
+          "atomic_fact": "For children with acute upper respiratory tract infections or acute rhinosinusitis diagnosed within the first 10 days, antibiotics do not meaningfully reduce longer-term symptom duration compared with placebo.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The ATOMIC FACT claims that, in children with acute URTIs (or acute rhinosinusitis) diagnosed within 10 days, antibiotics do not meaningfully reduce longer-term symptom duration versus placebo. The SOURCE TEXT reports a null result for antibiotics versus placebo in acute URTI/common cold: participants did no better on lack of cure or persistence of symptoms, and the authors conclude there is no evidence of benefit in children or adults. This matches the ATOMIC FACT's null direction and comparator, and 'persistence of symptoms' is a close paraphrase of 'longer-term symptom duration.' The selection criteria include URTI symptoms under seven days and purulent rhinitis under 10 days, which aligns with the 10-day window. The SOURCE TEXT does not directly address acute rhinosinusitis as a separate diagnosis, so that part of the disjunctive population is not explicitly covered. However, the URTI portion of the claim is explicitly and directly supported with aligned null-effect wording, and nothing in the SOURCE TEXT contradicts it, so the label is SUPPORTED with that caveat.",
+              "excerpts": [
+                "There is no evidence of benefit from antibiotics for the common cold or for persisting acute purulent rhinitis in children or adults.",
+                "Participants receiving antibiotics for the common cold did no better in terms of lack of cure or persistence of symptoms than those on placebo (risk ratio (RR) 0.83, 95% confidence interval (CI) 0.60 to 1.14, (random-effects)), based on a pooled analysis of six trials with a total of 1147 participants."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports no benefit of antibiotics versus placebo for the common cold and acute purulent rhinitis in children or adults, so the null-effect direction matches. However, the atomic fact refers to acute rhinosinusitis diagnosed within 10 days and to longer-term symptom duration. The source covers acute purulent rhinitis, not rhinosinusitis, and its outcomes are lack of cure or persistence of symptoms. It does not examine symptom duration or a longer-term timeframe. The atomic fact's population, outcome and time frame therefore do not clearly match the source, and the source is silent on them. The null direction does not contradict the source, but the specific claim cannot be verified from it.",
+              "excerpts": [
+                "There is no evidence of benefit from antibiotics for the common cold or for persisting acute purulent rhinitis in children or adults.",
+                "Randomised controlled trials (RCTs) comparing any antibiotic therapy against placebo in people with symptoms of acute upper respiratory tract infection for less than seven days, or acute purulent rhinitis less than 10 days in duration."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD000247.pub4",
+          "fact_index": 8,
+          "atomic_fact": "For adults with acute upper respiratory tract infections or acute rhinosinusitis diagnosed within the first 10 days, antibiotics increase adverse events compared with placebo.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The core proposition is that in adults with acute URTI (common cold) treated early, antibiotics increase adverse events versus placebo. The source directly reports a significantly greater risk of adverse effects with antibiotics than placebo in adults (RR 2.62, 95% CI 1.32 to 5.18), and its conclusions state significant adverse effects in adults given antibiotics for the common cold. The source's inclusion window (URTI symptoms under seven days) falls within the fact's first 10 days, so the timeframe is compatible. The direction (increase) and the effect magnitude (significant) match. The fact's extension to acute rhinosinusitis is not explicitly addressed in the source, which only discusses acute purulent rhinitis and unspecified 'sinus infections'. However, the disjunctive claim holds for the URTI population, which is directly supported, and the source does not contradict the rhinosinusitis extension. Therefore the fact is supported on its core claim, with a minor scope gap noted.",
+              "excerpts": [
+                "Adult participants had a significantly greater risk of adverse effects with antibiotics than with placebo (RR 2.62, 95% CI 1.32 to 5.18) (random-effects) while there was no greater risk in children (RR 0.91, 95% CI 0.51 to 1.63).",
+                "There is evidence that antibiotics cause significant adverse effects in adults when given for the common cold and in all ages when given for acute purulent rhinitis.",
+                "Selection criteria: Randomised controlled trials (RCTs) comparing any antibiotic therapy against placebo in people with symptoms of acute upper respiratory tract infection for less than seven days"
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The source supports increased adverse effects with antibiotics versus placebo in adults with URTI/common cold. However, the atomic fact states that acute URTIs were diagnosed within the first 10 days and refers to acute rhinosinusitis. The source restricts URTIs to symptoms for less than seven days, and 10 days applies only to acute purulent rhinitis. It also never mentions rhinosinusitis. Because the atomic fact's population definition does not match the source, and rhinosinusitis is a different condition, this is a substantive population mismatch. The core adverse-effect claim for adults is supported, but the mismatched scope makes the fact partly incompatible, so it is labeled CONTRADICTED.",
+              "excerpts": [
+                "Adult participants had a significantly greater risk of adverse effects with antibiotics than with placebo (RR 2.62, 95% CI 1.32 to 5.18)",
+                "There is evidence that antibiotics cause significant adverse effects in adults when given for the common cold and in all ages when given for acute purulent rhinitis.",
+                "Randomised controlled trials (RCTs) comparing any antibiotic therapy against placebo in people with symptoms of acute upper respiratory tract infection for less than seven days, or acute purulent rhinitis less than 10 days in duration."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002042.pub6",
+          "fact_index": 5,
+          "atomic_fact": "Restrictive hemoglobin transfusion thresholds of about 7–8 g/dL lead to similar rates of major complications, such as infections and organ failure, as liberal hemoglobin transfusion thresholds of about 9–10 g/dL across most stable patient groups.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source supports the similarity of infection rates between restrictive (7-8 g/dL) and liberal (9-10 g/dL) thresholds, with moderate-certainty evidence of no clear difference, and reports little to no difference for multiple organ dysfunction in children, but only at very low certainty. Organ failure in adults is not explicitly addressed. The fact also claims similarity across 'most stable patient groups', but the source's populations are largely critically ill, trauma, and bleeding patients, and the source has no notion of 'stable' patients. The source also reports a harm-direction exception (worse neurological outcomes with restrictive thresholds in critically ill brain-injury patients), which complicates the broad claim of similar major complications. Because the 'organ failure' component is only weakly and indirectly addressed and the 'stable patient' qualifier is not in the source, the fact cannot be fully deduced without added inference. It is not clearly contradicted, so the label is NOT SUPPORTED.",
+              "excerpts": [
+                "There was also little to no difference between threshold groups for outcomes including the number of serious harmful events, such as infection, heart attacks, strokes and blood clots.",
+                "There was moderate-certainty evidence of no clear difference between threshold strategies for infection; very low-certainty evidence of little to no difference for thrombosis and very low-certainty evidence of little to no difference for the outcomes multiple organ dysfunction and cerebrovascular accident.",
+                "In most clinical contexts, there was no evidence of harm from a restrictive compared with a liberal transfusion strategy. Neurocritically ill patients, however, have better neurological outcomes at 6 to 12 months with a liberal transfusion strategy."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports that restrictive thresholds (7-8 g/dL) and liberal thresholds (9-10 g/dL) differ little or not at all in serious harmful events such as infection, heart attack, stroke and clots. It also reports no evidence of harm in most clinical contexts. This matches the claim of similar major complications across most patient groups. The source names exceptions (gastrointestinal bleeding, brain injury), and the atomic fact's 'most' qualifier allows for them. 'Organ failure' is not explicitly listed for adults, but multiple organ dysfunction was reported as little to no difference in children. The overall claim of similar major complications is supported.",
+              "excerpts": [
+                "There was also little to no difference between threshold groups for outcomes including the number of serious harmful events, such as infection, heart attacks, strokes and blood clots.",
+                "restrictive transfusion strategies did not modify the risk of 30-day mortality compared with liberal transfusion strategies (RR 1.01, 95% CI 0.90 to 1.14; 44 studies, 22,575 participants; high-certainty evidence) or any of the other outcomes assessed including myocardial infarction, stroke, thromboembolism or infection (moderate to high-certainty evidence).",
+                "In most clinical contexts, there was no evidence of harm from a restrictive compared with a liberal transfusion strategy."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002042.pub6",
+          "fact_index": 6,
+          "atomic_fact": "Restrictive hemoglobin transfusion thresholds of approximately 7.0–8.0 g/dL lead to similar approximately 30-day mortality as liberal hemoglobin transfusion thresholds of approximately 9.0–10.0 g/dL across most hemodynamically stable patient groups.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source states that the restrictive threshold (7.0-8.0 g/dL) and liberal threshold (9.0-10.0 g/dL) showed no difference in 30-day mortality when combining all clinical contexts (RR 1.01, high certainty), and describes no clear difference for most participants. The fact's core claim of similar 30-day mortality across most patient groups is therefore directly supported, and the single exception (gastrointestinal bleeding, lower mortality with restrictive strategy) does not conflict with the word 'most'. The fact's qualifier 'hemodynamically stable' is not explicitly addressed in the source, but it is a narrowing of the broad 'most clinical contexts' finding rather than a directional or magnitude claim that conflicts with the source, so the mismatch is limited to scope phrasing and the claim is judged supported.",
+              "excerpts": [
+                "When combining all clinical contexts, restrictive transfusion strategies did not modify the risk of 30-day mortality compared with liberal transfusion strategies (RR 1.01, 95% CI 0.90 to 1.14; 44 studies, 22,575 participants; high-certainty evidence)",
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants).",
+                "Overall, there was no clear difference in the risk of dying within 30 days of receiving, or not receiving, a transfusion for most participants in the two different threshold groups"
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source supports the core claim. Restrictive thresholds (typically 7.0-8.0 g/dL) versus liberal thresholds (9.0-10.0 g/dL) showed no difference in 30-day mortality overall and in most participants, with an exception for gastrointestinal bleeding. The ATOMIC FACT, however, limits this to 'hemodynamically stable patient groups'. The source never mentions hemodynamic stability. It includes trauma, postpartum haemorrhage, critical care and acute bleeding populations, which are not necessarily stable. The source therefore does not verify the claim for that specific qualifier. It neither supports nor contradicts the restriction to hemodynamically stable patients, so the added population qualifier is unverified.",
+              "excerpts": [
+                "When combining all clinical contexts, restrictive transfusion strategies did not modify the risk of 30-day mortality compared with liberal transfusion strategies (RR 1.01, 95% CI 0.90 to 1.14; 44 studies, 22,575 participants; high-certainty evidence)",
+                "Overall, there was no clear difference in the risk of dying within 30 days of receiving, or not receiving, a transfusion for most participants in the two different threshold groups, with the possible exception of people with gastrointestinal bleeding"
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002042.pub6",
+          "fact_index": 7,
+          "atomic_fact": "The evidence suggesting favourable mortality or rebleeding outcomes with restrictive red blood cell transfusion thresholds in patients with gastrointestinal haemorrhage is based on a limited number of randomised controlled trials.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports a favourable 30-day mortality result for restrictive thresholds in gastrointestinal bleeding, based on 4 studies with 1574 participants, so the mortality part of the fact has partial support. However, the source never mentions rebleeding outcomes in gastrointestinal haemorrhage, so that part of the fact is absent. The source also never describes the gastrointestinal bleeding evidence as limited; it names blood cancer and vascular surgery as areas needing more evidence, and it states confidence in the 30-day mortality evidence overall. Because the rebleeding claim and the 'limited number of RCTs' characterisation are not addressed, the fact cannot be verified as a whole. It is not directly contradicted, so the label is NOT SUPPORTED.",
+              "excerpts": [
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants).",
+                "The number of studies varied between conditions, and more evidence is needed in some areas (e.g. blood cancer and vascular surgery)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports lower 30-day mortality with a restrictive strategy in gastrointestinal bleeding, based on only 4 studies (1574 participants). That supports the claim that the evidence rests on a limited number of RCTs. The source does not mention rebleeding, but the atomic fact says \"mortality or rebleeding\", so the mortality part is enough. The source does not label the evidence as low certainty or contradict the claim. Describing 4 trials as limited is a reasonable paraphrase of the numbers given, so the label is SUPPORTED.",
+              "excerpts": [
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants).",
+                "The number of studies varied between conditions, and more evidence is needed in some areas (e.g. blood cancer and vascular surgery)."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002243.pub5",
+          "fact_index": 0,
+          "atomic_fact": "The evidence for adverse effects of corticosteroid treatment in children and adults with sepsis is of low certainty.",
+          "gold": "CONTRADICTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The ATOMIC FACT claims that the evidence for adverse effects in children and adults with sepsis is of low certainty. The SOURCE TEXT reports certainty ratings for specific adverse outcomes: superinfection is rated low-certainty, while muscle weakness is rated very low-certainty, and the continuous infusion comparison is very low-certainty. It does not give a single certainty rating for adverse effects as a whole, so the claim that adverse-effect evidence is low certainty overall is not directly stated. Because the SOURCE TEXT reports mixed certainty levels (low for superinfection, very low for muscle weakness) rather than a uniform low rating, the claim cannot be fully deduced, and it is not clearly contradicted either. The label is therefore NOT SUPPORTED, since the SOURCE TEXT is too mixed and specific to verify the broad aggregate claim about adverse-effect certainty.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence).",
+                "The evidence is very uncertain about the effect of corticosteroids on the risk of muscle weakness."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The review's adverse effect outcomes are superinfection and muscle weakness. Superinfection is rated low-certainty and muscle weakness very low-certainty. The evidence for adverse effects is therefore of low or very low certainty, which is consistent with the ATOMIC FACT. Calling it \"low certainty\" does not overstate the source, since very low certainty is at least as weak. The comparison against placebo or usual care in children and adults also matches the review population.",
+              "excerpts": [
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence).",
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence)."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002243.pub5",
+          "fact_index": 5,
+          "atomic_fact": "The evidence for adverse effects of corticosteroid treatment in children and adults with sepsis is limited by imprecision.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The ATOMIC FACT claims that the evidence on adverse effects of corticosteroids in sepsis is limited by imprecision. The SOURCE TEXT reports adverse effects (superinfection and muscle weakness) as the key harms outcomes, and it explicitly states that the certainty for the continuous infusion comparison was downgraded due to imprecision, and that the evidence on muscle weakness is very uncertain. The SOURCE TEXT also gives wide confidence intervals (e.g., 0.13 to 5.98 for muscle weakness with continuous infusion) and low/very low certainty ratings for adverse-effect outcomes, which reflect imprecision. The claim is a limitation statement without a directional effect, and the source's limitations on adverse-effect evidence are consistent with it. Imprecision is explicitly named as a reason for downgrading in the source, so the claim is directly supported, though the source attributes the downgrade for the infusion comparison specifically rather than all adverse-effect evidence, a minor scope difference that does not contradict the claim.",
+              "excerpts": [
+                "We downgraded the certainty of evidence to very low due to high risk of bias in all except one trial and due to imprecision.",
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports uncertain or very low-certainty evidence for adverse effects (muscle weakness, superinfection). It names imprecision as a reason for downgrading only for the continuous infusion versus bolus comparison on 28-day mortality, not for adverse effects of corticosteroids versus placebo. It does not state that imprecision limits the adverse-effects evidence in children and adults with sepsis. Reaching that conclusion would take an inference the source does not make, so the claim is not directly supported. The source does not contradict it either.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "We downgraded the certainty of evidence to very low due to high risk of bias in all except one trial and due to imprecision."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002974.pub3",
+          "fact_index": 6,
+          "atomic_fact": "Further randomized controlled trials of high-frequency oscillatory ventilation versus conventional ventilation in late-preterm and term infants with severe respiratory failure should be contemporary.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source explicitly calls for further randomized controlled trials of HFOV versus CV in term or near-term infants with severe pulmonary dysfunction, and notes a need for studies comparing newer forms of CV with HFOV, which partially aligns with the fact's call for further trials. However, the ATOMIC FACT's specific requirement that such trials be 'contemporary' (i.e., using current ventilation practices/up-to-date comparators) is not stated in the source as a requirement. The source's 'newer forms of CV' language is related but does not explicitly establish that future trials should be contemporary, and the source does not address late-preterm infants specifically, which is a different population than 'near-term or term' in the source. Because the core 'contemporary' requirement is not explicitly addressed, the fact is neither directly supported nor contradicted, so it is NOT SUPPORTED.",
+              "excerpts": [
+                "Further randomized controlled trials are needed, stratified by disease and including long-term neurodevelopmental outcomes. There is also a need for studies comparing newer forms of CV and HFOV."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source explicitly states that further RCTs are needed and specifically calls for studies comparing newer forms of CV with HFOV, citing recent innovations in CV. This implies that future trials should be contemporary, reflecting current ventilation practice. The population (near-term and term infants with severe pulmonary dysfunction) matches the fact. Calling the infants 'late-preterm' is a minor paraphrase of 'born at 35 weeks or more', so the fact is supported.",
+              "excerpts": [
+                "Further randomized controlled trials are needed, stratified by disease and including long-term neurodevelopmental outcomes. There is also a need for studies comparing newer forms of CV and HFOV.",
+                "However, with recent innovations in CV, it remains unclear whether HFOV is more effective than CV in term or near-term infants with severe pulmonary dysfunction."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002974.pub3",
+          "fact_index": 8,
+          "atomic_fact": "Evolving neonatal mechanical ventilator technology over time limits the precision and external validity of conclusions about high‑frequency oscillatory ventilation versus conventional mechanical ventilation in late preterm and term infants with severe respiratory failure.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The SOURCE TEXT links recent innovations in conventional ventilation to continued uncertainty about whether HFOV is more effective, and it calls for future studies comparing newer forms of CV with HFOV. This partly overlaps with the ATOMIC FACT's general idea that evolving ventilator technology leaves conclusions unresolved. However, the SOURCE TEXT never states that technology evolution limits the precision or external validity of conclusions. The limitations it names for the evidence are different: small study size and imprecision, high risk of detection bias from lack of blinding, and heterogeneous infant populations. The ATOMIC FACT's specific mechanism (technology change reducing precision and external validity) is therefore neither explicitly stated nor directly entailed, so the claim is not supported. It is also not contradicted, since nothing in the text says technology change does not limit conclusions.",
+              "excerpts": [
+                "However, with recent innovations in CV, it remains unclear whether HFOV is more effective than CV in term or near-term infants with severe pulmonary dysfunction.",
+                "We are unable to support or refute the use of HFOV in near-term or term infants with severe pulmonary dysfunction. Further randomized controlled trials are needed, stratified by disease and including long-term neurodevelopmental outcomes. There is also a need for studies comparing newer forms of CV and HFOV.",
+                "In addition, the studies were very small, and there were not enough studies to be certain about the results. Finally, the studies were done in different types of babies."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source text says that recent innovations in conventional ventilation leave it unclear whether HFOV is more effective. It also calls for studies comparing newer forms of CV with HFOV, and the included trials span 1994 to 2016. Together these indicate that evolving ventilator technology limits how far the existing evidence can be applied, which is the claim in the atomic fact. The wording about 'precision and external validity' is a paraphrase of this limitation. The text does not use those exact terms, but the core proposition is consistent with it, so the tie-break rule favors SUPPORTED.",
+              "excerpts": [
+                "However, with recent innovations in CV, it remains unclear whether HFOV is more effective than CV in term or near-term infants with severe pulmonary dysfunction.",
+                "There is also a need for studies comparing newer forms of CV and HFOV.",
+                "The studies were published between 1994 and 2016."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003519.pub5",
+          "fact_index": 6,
+          "atomic_fact": "Current evidence on skin-to-skin contact between healthy newborns and their mothers comes from clinical trials in healthy term mother–infant dyads that vary in the exact timing of skin-to-skin contact, such as immediate versus early contact.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT's included trials enrolled healthy newborns and their mothers, with the eligible population defined as healthy full-term or late preterm infants. The fact's core claim, that the evidence comes from healthy term mother-infant dyads, is entailed by the source, since most included studies involved healthy full-term babies. The source also explicitly compares immediate (<10 minutes) and early (10 minutes to 24 hours) skin-to-skin contact, matching the fact's point about variation in timing. The source's inclusion of late preterm infants is a broader scope rather than a contradiction, because the fact does not say the evidence excludes late preterm infants. No directional effect claim is made, so no contradiction arises.",
+              "excerpts": [
+                "Participants were mothers and their healthy full-term or late preterm newborns (≥ 34 weeks' gestation).",
+                "To assess the effects of immediate skin-to-skin contact (< 10 minutes postbirth) or early skin-to-skin contact (10 minutes–24 hours postbirth) compared with existing hospital practices (standard contact)",
+                "Most studies compared immediate skin-to-skin contact (within 10 minutes of birth) with standard hospital care for women with healthy full-term babies."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The source supports that the trials vary in timing (immediate vs early SSC). However, the ATOMIC FACT limits the evidence to healthy term dyads, while the source says the review included healthy full-term and late preterm infants (10 studies included late preterm infants). That narrower population conflicts with the source, so it is a partial contradiction.",
+              "excerpts": [
+                "Participants were mothers and their healthy full-term or late preterm newborns (≥ 34 weeks' gestation).",
+                "Ten studies included late preterm infants, and 15 included children born by cesarean delivery.",
+                "We searched for randomized studies of immediate skin-to-skin contact (starting less than 10 minutes after birth) and early skin-to-skin contact (between 10 minutes and 24 hours after birth) in major databases."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003519.pub5",
+          "fact_index": 7,
+          "atomic_fact": "Healthy term newborn infants receiving immediate or early skin-to-skin contact with their mothers after birth have more stable blood glucose parameters than healthy term newborn infants placed in cots or under radiant warmers.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The SOURCE TEXT addresses the effect of immediate/early SSC versus standard contact on infant blood glucose, reporting a probable increase in blood glucose levels with moderate certainty. The ATOMIC FACT, however, claims that SSC leads to more stable blood glucose parameters than placement in cots or under radiant warmers. Stability (variability or consistency over time) is a different construct from the level of blood glucose. The SOURCE TEXT does not report any measure of glucose stability or variability, and it does not state that the control group was specifically placed in cots or under radiant warmers (it refers to standard hospital contact). Because the source reports a rise in glucose levels rather than greater stability, the claim cannot be deduced without additional inference, and it is not directly contradicted either. The fact is therefore not addressed by the source.",
+              "excerpts": [
+                "SSC probably increases blood glucose levels measured in mg/dL (MD 10.49, 95% CI 8.39 to 12.59; I² = 0%; 3 studies; 114 infants; moderate-certainty evidence).",
+                "Skin-to-skin contact probably increases infants' blood glucose levels (3 studies, 144 newborns)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The review reports that SSC, immediate or early, compared with standard hospital contact probably increases infant blood glucose levels (moderate certainty) and improves blood glucose in the authors' conclusions. Standard care is described as separation, wrapping, open cribs or radiant warmers. 'More stable blood glucose parameters' is a reasonable paraphrase of higher or improved blood glucose, and the population (healthy full-term infants) matches. The wording is hedged as 'probably', consistent with the fact. One minor wrinkle: 'stable' is not the exact term used, but the tie-break rule favours SUPPORTED because the mismatch is phrasing-level only.",
+              "excerpts": [
+                "SSC probably increases blood glucose levels measured in mg/dL (MD 10.49, 95% CI 8.39 to 12.59; I² = 0%; 3 studies; 114 infants; moderate-certainty evidence).",
+                "SSC probably promotes exclusive breastfeeding and improves infant thermoregulation and blood glucose levels.",
+                "However, in many settings, it is common practice to separate newborn infants from their mothers, wrap or dress them, or place them in open cribs or under radiant warmers."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003519.pub5",
+          "fact_index": 9,
+          "atomic_fact": "In healthy term mothers and infants, starting skin‑to‑skin contact between mother and newborn later in the first 24 hours after birth is beneficial compared with standard postnatal care practices that separate the infant from the mother or fully wrap the infant.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source defines the intervention as immediate (<10 minutes) or early (10 minutes–24 hours) SSC compared with standard hospital contact, so early SSC within the first 24 hours is part of the reviewed intervention. The pooled results, which the source describes as 'probably' beneficial for exclusive breastfeeding, infant thermoregulation and blood glucose, entail benefit for the broader SSC category, including the early-SSC subtype, so the claim that it is beneficial is not contradicted. The source does not report timing-specific subgroup results, but the hierarchical relationship between the broader category and its subtype means the claim is entailed rather than missing. The source's population (healthy full-term and late preterm infants) is broader than the fact's healthy term population, and the standard-care comparator matches the fact's description of separation or wrapping in the plain-language summary. The fact's general 'beneficial' wording is consistent with the source's moderate-certainty benefit findings for breastfeeding and physiology, though the source calls maternal physiology outcomes inconclusive, which the fact does not claim specifically. Overall the core proposition is explicitly supported with only synonym-level and granularity-level differences.",
+              "excerpts": [
+                "To assess the effects of immediate skin-to-skin contact (< 10 minutes postbirth) or early skin-to-skin contact (10 minutes–24 hours postbirth) compared with existing hospital practices (standard contact)",
+                "SSC compared with standard contact probably increases rates of exclusive breastfeeding at hospital discharge to one month postbirth (RR 1.36, 95% CI 1.19 to 1.56; I² = 62%; 12 studies; 1556 mother-infant pairs; moderate-certainty evidence)",
+                "SSC probably increases blood glucose levels measured in mg/dL (MD 10.49, 95% CI 8.39 to 12.59; I² = 0%; 3 studies; 114 infants; moderate-certainty evidence)",
+                "SSC probably promotes exclusive breastfeeding and improves infant thermoregulation and blood glucose levels.",
+                "Mothers who have skin-to-skin contact with their babies in the first hour after birth are probably more likely to breastfeed exclusively up to one month later"
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports benefits of SSC overall, and its conclusions focus on immediate SSC (within the first hour). It defines early SSC (10 minutes to 24 hours) as a category but gives no separate results for SSC started later in the first 24 hours. The claim that later-started SSC is beneficial therefore cannot be verified. The source also does not say that standard care in the comparison groups always involved separating or fully wrapping the infant. It is silent on this specific subgroup claim, so it neither supports nor contradicts it.",
+              "excerpts": [
+                "To assess the effects of immediate skin-to-skin contact (< 10 minutes postbirth) or early skin-to-skin contact (10 minutes–24 hours postbirth) compared with existing hospital practices (standard contact)",
+                "Most studies (43/69) compared immediate SSC with standard hospital care.",
+                "Mothers who have skin-to-skin contact with their babies in the first hour after birth are probably more likely to breastfeed exclusively up to one month later and from six weeks to six months later."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "precision_sciconbench_fewshot",
+      "reasoning_effort": "high",
+      "temperature": "default",
+      "n_compared": 123,
+      "n_left_out": 0,
+      "n_disagree": 7,
+      "gold_agrees_with": {
+        "claude-haiku-5-5": 4,
+        "claude-sonnet-5-5": 3
+      },
+      "disagreements": [
+        {
+          "doi": "10.1002/14651858.CD000247.pub4",
+          "fact_index": 8,
+          "atomic_fact": "For adults with acute upper respiratory tract infections or acute rhinosinusitis diagnosed within the first 10 days, antibiotics increase adverse events compared with placebo.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The core proposition is that in adults with acute URTI (common cold) diagnosed early, antibiotics increase adverse events versus placebo. The source directly reports that adults had a significantly greater risk of adverse effects with antibiotics than placebo (RR 2.62, 95% CI 1.32 to 5.18), and the authors conclude that antibiotics cause significant adverse effects in adults for the common cold. The source's inclusion criteria (symptoms under seven days, antibiotic vs placebo) align with the fact's early-diagnosis and comparator context. The fact's directional claim (increase) matches the source's direction and is not overstated, since the adult subgroup CI excludes 1 and the authors use 'significant' language. The fact's mention of 'acute rhinosinusitis' is not named in the source, which instead addresses acute purulent rhinitis, where the source also reports increased adverse effects in all ages (RR 1.46). That mismatch is phrasing-level rather than substantive, and the URTI portion of the 'or' statement is fully supported, so the fact is SUPPORTED.",
+              "excerpts": [
+                "Adult participants had a significantly greater risk of adverse effects with antibiotics than with placebo (RR 2.62, 95% CI 1.32 to 5.18) (random-effects) while there was no greater risk in children (RR 0.91, 95% CI 0.51 to 1.63).",
+                "Selection criteria: Randomised controlled trials (RCTs) comparing any antibiotic therapy against placebo in people with symptoms of acute upper respiratory tract infection for less than seven days, or acute purulent rhinitis less than 10 days in duration.",
+                "There is evidence that antibiotics cause significant adverse effects in adults when given for the common cold and in all ages when given for acute purulent rhinitis."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The adverse-event part of the fact is supported. Adults with the common cold (acute URTI) had a significantly greater risk of adverse effects with antibiotics than with placebo, and adverse effects were also increased in acute purulent rhinitis. However, the fact states a single timeframe of 'within the first 10 days' for both conditions and says 'acute rhinosinusitis'. The source defines URTI as symptoms for less than seven days, and 'acute purulent rhinitis' is not the same as 'acute rhinosinusitis'. The source's 10-day limit applies only to purulent rhinitis. This mismatch in population and timeframe makes the fact incompatible with the source, so it is CONTRADICTED.",
+              "excerpts": [
+                "Adult participants had a significantly greater risk of adverse effects with antibiotics than with placebo (RR 2.62, 95% CI 1.32 to 5.18) (random-effects) while there was no greater risk in children (RR 0.91, 95% CI 0.51 to 1.63).",
+                "There was an increase in adverse effects in the studies of antibiotics for acute purulent rhinitis (RR 1.46, 95% CI 1.10 to 1.94).",
+                "Selection criteria: ... people with symptoms of acute upper respiratory tract infection for less than seven days, or acute purulent rhinitis less than 10 days in duration."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD000547.pub3",
+          "fact_index": 8,
+          "atomic_fact": "Preoperative medical treatment before uterine fibroid surgery in women is primarily based on gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators such as ulipristal acetate.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The SOURCE TEXT shows that 36 of the 41 included trials evaluated GnRHa and 5 evaluated SPRMs, so these two classes dominate the trial evidence base. However, the ATOMIC FACT makes a claim about how preoperative medical treatment in practice is primarily based, which is a statement about clinical use rather than about the composition of the included studies. The SOURCE TEXT does not state that GnRHa and SPRMs are the primary clinical treatments, and the step from trial counts to clinical practice is an inference the text does not make explicitly. The SOURCE TEXT also lists other medical pretreatments (progestins, SERMs, dopamine agonists, oestrogen receptor antagonists) and notes that ulipristal acetate use is currently suspended, which further complicates a claim that SPRMs such as ulipristal acetate are a primary current basis. The source is therefore silent on the practice-level claim rather than explicitly supporting or refuting the class-level statement, so the label is NOT SUPPORTED.",
+              "excerpts": [
+                "Thirty-six studies evaluated GnRHa: the comparators were no pretreatment (19 studies), placebo (9 studies), or other medical pretreatments (progestin, SPRMs, selective oestrogen receptor modulators (SERMs), dopamine agonists, oestrogen receptor antagonists) (8 studies). Five studies evaluated SPRMs versus placebo.",
+                "The use of ulipristal acetate (an SPRM) is suspended at this time (March 2025) because of an association with cases of liver failure.",
+                "Surgery is the first choice of treatment, but medical therapies have been used prior to surgery to improve outcomes."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The review's evidence base is dominated by GnRHa (36 of 41 trials) and SPRMs (5 trials, including ulipristal acetate). Its three comparisons cover only these two drug classes. So preoperative medical treatment in the review is primarily based on GnRH agonists and SPRMs such as ulipristal acetate. The fact is a descriptive claim about the focus of the evidence and does not claim efficacy beyond what the source says. A minor caveat is that the source notes ulipristal acetate use is currently suspended because of liver failure, but this does not contradict the claim.",
+              "excerpts": [
+                "Thirty-six studies evaluated GnRHa: the comparators were no pretreatment (19 studies), placebo (9 studies), or other medical pretreatments (progestin, SPRMs, selective oestrogen receptor modulators (SERMs), dopamine agonists, oestrogen receptor antagonists) (8 studies). Five studies evaluated SPRMs versus placebo.",
+                "SPRMs, such as ulipristal acetate, seem to offer similar advantages: they probably reduce uterine volume and increase haemoglobin level before surgery",
+                "The studies tested three comparisons: GnRHa versus no treatment or placebo; GnRHa versus other medical therapies; and selective progesterone receptor modulators (SPRMs) versus placebo."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002042.pub6",
+          "fact_index": 7,
+          "atomic_fact": "The evidence suggesting favourable mortality or rebleeding outcomes with restrictive red blood cell transfusion thresholds in patients with gastrointestinal haemorrhage is based on a limited number of randomised controlled trials.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT reports that 30-day mortality was lower with a restrictive transfusion strategy in gastrointestinal bleeding (RR 0.63, 95% CI 0.42 to 0.95), which matches the favourable mortality outcome in the ATOMIC FACT. The claim that this evidence rests on a limited number of RCTs is directly reflected by the 4 studies (1574 participants) contributing to that estimate. The SOURCE TEXT does not mention rebleeding, so that half of the 'or' is not addressed, but the mortality half is explicitly supported and the disjunctive claim holds. The SOURCE TEXT does not contradict the claim of limited evidence, and no overstatement of certainty is made. The label is SUPPORTED, though the 'limited number' characterisation is an inference from the study count rather than an explicit statement.",
+              "excerpts": [
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports lower 30-day mortality with a restrictive strategy in gastrointestinal bleeding, based on 4 studies and 1574 participants. That fits the 'favourable mortality' part of the fact. However, the source never describes this as a limited evidence base or calls for more evidence in gastrointestinal bleeding. Its only call for more evidence names blood cancer and vascular surgery. The source also does not report rebleeding outcomes. Whether 4 trials counts as 'limited' would be an inference the source does not make. It also does not contradict the claim, so the fact is neither supported nor contradicted.",
+              "excerpts": [
+                "In gastrointestinal bleeding, 30-day mortality was lower with a restrictive transfusion strategy (RR 0.63, 95% CI 0.42 to 0.95; 4 studies, 1574 participants).",
+                "The number of studies varied between conditions, and more evidence is needed in some areas (e.g. blood cancer and vascular surgery)."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD002243.pub5",
+          "fact_index": 0,
+          "atomic_fact": "The evidence for adverse effects of corticosteroid treatment in children and adults with sepsis is of low certainty.",
+          "gold": "CONTRADICTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The ATOMIC FACT asserts a single, uniform 'low' certainty rating for the adverse-effects evidence of corticosteroids in sepsis. The SOURCE TEXT does not give one overall rating for adverse effects; it rates each adverse outcome separately. The key adverse effect named in the review (muscle weakness) is rated very low certainty and described as 'very uncertain' in the plain-language summary. Only superinfection is rated low certainty. The continuous-infusion adverse outcomes (muscle weakness, superinfection) are all very low certainty. Describing the adverse-effects evidence as 'of low certainty' therefore overstates the certainty for the main adverse outcome and mismatches the very-low certainty language in the source. Because the criteria treat certainty-language mismatches as CONTRADICTED, the label is CONTRADICTED rather than NOT SUPPORTED.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence).",
+                "We are uncertain about the effects of continuous infusion of corticosteroids compared with intermittent bolus administration on 28-day mortality (RR 1.03, 95% CI 0.81 to 1.32; 3 trials, 310 participants). We downgraded the certainty of evidence to very low due to high risk of bias in all except one trial and due to imprecision.",
+                "The evidence is very uncertain about the effect of corticosteroids on the risk of muscle weakness."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The review's adverse-effect outcomes are superinfection and muscle weakness. Superinfection is rated low-certainty and muscle weakness very low-certainty. Both fall in the low-to-very-low range, so the evidence on adverse effects is of low certainty. Calling it 'low certainty' is a reasonable paraphrase and does not overstate the certainty. The fact is therefore supported.",
+              "excerpts": [
+                "The evidence is uncertain about the effect of corticosteroids on the risk of muscle weakness (RR 1.09, 95% CI 0.78 to 1.53; 7 trials, 6729 participants; very low-certainty evidence).",
+                "Corticosteroids may result in little to no difference in the risk of superinfection (RR 0.96, 95% CI 0.86 to 1.07; 36 trials, 7961 participants; low-certainty evidence)."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003333.pub4",
+          "fact_index": 0,
+          "atomic_fact": "In adults with heart failure who are in sinus rhythm, treatment with the oral anticoagulant warfarin increases the risk of major bleeding complications compared to treatment with the antiplatelet agent aspirin.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The population (adults with heart failure in sinus rhythm), intervention (warfarin, an oral anticoagulant), and comparator (aspirin, an antiplatelet agent) all match the source, and the direction of effect (increased major bleeding) is correct. However, the source qualifies this finding as 'probably increases' supported by moderate-certainty evidence, and the authors' conclusions repeat the 'probably' hedge. The ATOMIC FACT states the increase without any qualifier, presenting a moderate-certainty finding as if it were definitive. Under the criteria, when the ATOMIC FACT's directional claim is stated more strongly or with more certainty than the SOURCE TEXT's qualified conclusion, the fact is labeled CONTRADICTED. The certainty-language mismatch is substantive, not merely phrasing, so the label is CONTRADICTED rather than SUPPORTED.",
+              "excerpts": [
+                "Warfarin probably increases the risk of major bleeding events: 5.6% for warfarin, 2.8% for aspirin (RR 2.00, 95% CI 1.44 to 2.78; 4 studies, 3663 participants; moderate-certainty evidence).",
+                "Treatment with warfarin probably reduces non-fatal cardiovascular events but probably increases the risk of major bleeding complications (moderate-certainty evidence)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports that warfarin versus aspirin in adults with heart failure in sinus rhythm probably increases major bleeding (RR 2.00, 95% CI 1.44 to 2.78; moderate certainty). The plain language summary says warfarin leads to more bleeding problems, and that serious bleeding occurred twice as often. The ATOMIC FACT matches in population, comparator, direction and magnitude. Its unhedged 'increases' is consistent with the source's moderate-certainty evidence and the plain-language statement that warfarin 'leads to more bleeding problems', so it is SUPPORTED.",
+              "excerpts": [
+                "Warfarin probably increases the risk of major bleeding events: 5.6% for warfarin, 2.8% for aspirin (RR 2.00, 95% CI 1.44 to 2.78; 4 studies, 3663 participants; moderate-certainty evidence).",
+                "Treatment with warfarin probably reduces non-fatal cardiovascular events but probably increases the risk of major bleeding complications (moderate-certainty evidence).",
+                "However, people receiving warfarin experienced serious bleeding twice as often as those taking aspirin."
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003519.pub5",
+          "fact_index": 6,
+          "atomic_fact": "Current evidence on skin-to-skin contact between healthy newborns and their mothers comes from clinical trials in healthy term mother–infant dyads that vary in the exact timing of skin-to-skin contact, such as immediate versus early contact.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-haiku-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The SOURCE TEXT is a systematic review of randomized controlled trials on skin-to-skin contact (SSC) between mothers and healthy newborns, so the evidence base comes from clinical trials as the ATOMIC FACT states. The trials compared immediate (<10 minutes) versus early (10 minutes to 24 hours) SSC with standard hospital contact, which matches the ATOMIC FACT's point that the trials vary in the exact timing of SSC, such as immediate versus early contact. The SOURCE TEXT also describes the trial population as healthy mother-infant pairs, with most studies involving healthy full-term babies. The one nuance is that the SOURCE TEXT also includes late preterm newborns (34 to under 37 weeks; 10 studies), so the 'healthy term' label is a narrower description of the population. This is a granularity difference rather than a directional, PICO, or certainty conflict, because the core proposition about the timing-based trial evidence in healthy mother-infant dyads is explicitly stated. Under the tie-break rule, the fact is SUPPORTED.",
+              "excerpts": [
+                "To assess the effects of immediate skin-to-skin contact (< 10 minutes postbirth) or early skin-to-skin contact (10 minutes–24 hours postbirth) compared with existing hospital practices (standard contact) on the establishment and maintenance of breastfeeding and on maternal and infant physiology among healthy newborn infants and their mothers.",
+                "Randomized controlled trials that compared immediate or early SSC with other hospital care after a vaginal or cesarean birth. Participants were mothers and their healthy full-term or late preterm newborns (≥ 34 weeks' gestation).",
+                "We searched for randomized studies of immediate skin-to-skin contact (starting less than 10 minutes after birth) and early skin-to-skin contact (between 10 minutes and 24 hours after birth) in major databases.",
+                "Most studies compared immediate skin-to-skin contact (within 10 minutes of birth) with standard hospital care for women with healthy full-term babies. In 15 studies, women had a cesarean birth, and in 10 studies, the babies were healthy but born preterm (from 34 weeks but before 37 weeks of pregnancy)."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "CONTRADICTED",
+              "reason": "The ATOMIC FACT says the evidence comes from trials in healthy term mother-infant dyads. The SOURCE TEXT says the review also included late preterm infants (≥34 weeks) in ten studies, as well as cesarean births. The ATOMIC FACT therefore restricts the population to term dyads in a way that conflicts with the source. It is a partial conflict, so the label is CONTRADICTED. The part about trials varying in timing (immediate versus early SSC) is supported by the source.",
+              "excerpts": [
+                "Participants were mothers and their healthy full-term or late preterm newborns (≥ 34 weeks' gestation).",
+                "Ten studies included late preterm infants, and 15 included children born by cesarean delivery.",
+                "Most studies (43/69) compared immediate SSC with standard hospital care.",
+                "We searched for randomized studies of immediate skin-to-skin contact (starting less than 10 minutes after birth) and early skin-to-skin contact (between 10 minutes and 24 hours after birth)"
+              ]
+            }
+          }
+        },
+        {
+          "doi": "10.1002/14651858.CD003519.pub5",
+          "fact_index": 7,
+          "atomic_fact": "Healthy term newborn infants receiving immediate or early skin-to-skin contact with their mothers after birth have more stable blood glucose parameters than healthy term newborn infants placed in cots or under radiant warmers.",
+          "gold": "SUPPORTED",
+          "gold_agrees_with": [
+            "claude-sonnet-5-5"
+          ],
+          "judgments": {
+            "claude-haiku-5-5": {
+              "decision": "NOT SUPPORTED",
+              "reason": "The source reports that skin-to-skin contact (SSC) probably increases infant blood glucose levels (MD 10.49 mg/dL, moderate certainty) compared with standard contact. This partly overlaps with the atomic fact, which concerns SSC and blood glucose in healthy term newborns. However, the atomic fact makes a different claim: that SSC yields 'more stable blood glucose parameters.' The source never assesses glucose stability, variability, or consistency; it only reports higher glucose levels. Glucose stability is not the same outcome as glucose level, so the claim is not directly entailed. The atomic fact also names the comparator as infants 'placed in cots or under radiant warmers,' but the source's trial comparator is 'standard contact' or 'standard hospital care.' The source describes cots and radiant warmers only as general practices in many settings in the plain-language summary, not as the comparators in the reviewed trials. Because the comparison group in the atomic fact is not matched by the source, and the stability outcome is not addressed, the atomic fact cannot be verified. It is not contradicted, since the source does not say SSC fails to stabilize glucose or that comparable outcomes are equal. The label is therefore NOT SUPPORTED.",
+              "excerpts": [
+                "SSC probably increases blood glucose levels measured in mg/dL (MD 10.49, 95% CI 8.39 to 12.59; I² = 0%; 3 studies; 114 infants; moderate-certainty evidence).",
+                "SSC compared with standard contact probably increases infant axillary temperature",
+                "Most studies compared immediate skin-to-skin contact (within 10 minutes of birth) with standard hospital care for women with healthy full-term babies."
+              ]
+            },
+            "claude-sonnet-5-5": {
+              "decision": "SUPPORTED",
+              "reason": "The source reports that SSC (immediate or early) compared with standard hospital contact probably increases infant blood glucose, with moderate-certainty evidence, and the conclusions state that SSC probably improves blood glucose levels. Standard care is described as separation, wrapping, open cribs, or radiant warmers, which matches the comparator in the atomic fact. The atomic fact's wording of 'more stable blood glucose parameters' is a paraphrase of higher or improved glucose, and the hedged 'probably' certainty is not overstated. The population (healthy full-term and late preterm infants) covers healthy term infants. The match is close enough to be SUPPORTED, with minor wording looseness regarding 'stable'.",
+              "excerpts": [
+                "SSC probably increases blood glucose levels measured in mg/dL (MD 10.49, 95% CI 8.39 to 12.59; I² = 0%; 3 studies; 114 infants; moderate-certainty evidence).",
+                "SSC probably promotes exclusive breastfeeding and improves infant thermoregulation and blood glucose levels.",
+                "However, in many settings, it is common practice to separate newborn infants from their mothers, wrap or dress them, or place them in open cribs or under radiant warmers."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

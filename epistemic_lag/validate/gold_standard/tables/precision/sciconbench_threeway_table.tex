@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Model} & \textbf{Reasoning} & \textbf{Macro P} & \textbf{Macro R} & \textbf{Macro F1} & \textbf{Accuracy} \\
+\midrule
+\multirow{17}{*}{\texttt{gpt-5.4-mini}} & \multicolumn{5}{c}{\textit{SciConBench precision (few-shot), original}} \\
+ & None, T=0 & 0.889 & 0.727 & 0.760 & 0.821 \\
+ & None, T=0.2 & 0.896 & 0.766 & 0.800 & 0.837 \\
+ & None, T=0.4 & 0.893 & 0.740 & 0.775 & 0.821 \\
+ & None, T=0.6 & 0.888 & 0.760 & 0.794 & 0.829 \\
+ & None, T=0.8 & 0.875 & 0.793 & 0.817 & 0.837 \\
+ & None, T=1 & \textbf{0.899} & \textbf{0.799} & \textbf{0.830} & \textbf{0.846} \\
+ & Low & 0.795 & 0.717 & 0.714 & 0.724 \\
+ & Medium & 0.717 & 0.692 & 0.663 & 0.675 \\
+ & High & 0.698 & 0.673 & 0.641 & 0.650 \\
+ & \multicolumn{5}{c}{\textit{SciConBench precision (few-shot), original, no JSON schema}} \\
+ & None, T=0 & 0.883 & 0.754 & 0.789 & 0.821 \\
+ & None, T=0.2 & 0.888 & 0.754 & 0.788 & 0.821 \\
+ & None, T=1 & 0.896 & 0.780 & 0.813 & 0.837 \\
+ & Low & – & – & – & – \\
+ & Medium & – & – & – & – \\
+ & High & – & – & – & – \\
+\bottomrule
+\end{tabular}
+\caption{Three-way agreement of LLM judges with physician precision annotations (SciConBench; SUPPORTED / NOT SUPPORTED / CONTRADICTED). Precision, recall and F1 are macro-averaged over the three classes; accuracy is exact three-way agreement. Few-shot rows exclude the six example facts. Reasoning \emph{None}: OpenAI effort \texttt{none}, with sampling temperature T where swept; Claude with thinking off. Best configuration per model in bold.}
+\label{tab:sciconbench-threeway}
+\end{table}
