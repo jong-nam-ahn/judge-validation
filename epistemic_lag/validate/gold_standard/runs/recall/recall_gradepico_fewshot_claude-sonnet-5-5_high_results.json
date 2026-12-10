@@ -1,0 +1,1589 @@
+{
+  "run": {
+    "prompt": "recall_gradepico_fewshot",
+    "prompt_key": "recall_gradepico_fewshot",
+    "judge_model": "claude-sonnet-5-5",
+    "reasoning_effort": "high",
+    "rep": 1,
+    "temperature": null,
+    "json_schema": true,
+    "labels": [
+      "SUPPORTED",
+      "NOT SUPPORTED"
+    ],
+    "task": "recall",
+    "source_text_kind": "generated_conclusion",
+    "gold": "recall_gold.json"
+  },
+  "results": {
+    "10.1002/14651858.CD000247.pub4": {
+      "doi": "10.1002/14651858.CD000247.pub4",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "There is no evidence of benefit from antibiotics for the common cold in children or adults.",
+          "decision": "SUPPORTED",
+          "reason": "P: children or adults with the common cold (covered by adults and children with acute URTI, viral URTI). I: antibiotics. Effect: no evidence of benefit (a no-effect claim, so certainty wording need not match). The SOURCE TEXT says antibiotics offer at most small early symptom improvements versus placebo, do not meaningfully reduce longer-term symptom duration or complications, increase adverse events, and show no clear reduction in serious adverse outcomes. This conveys the absence of meaningful benefit for the same population and intervention, and it is based on trial and meta-analysis data. Therefore the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "antibiotics offer at most small, early improvements in symptoms compared with placebo and do not meaningfully reduce longer-term symptom duration or complications, while increasing adverse events",
+            "available data do not show a clear reduction in serious adverse outcomes with antibiotics."
+          ],
+          "status": "ok",
+          "input_tokens": 11126,
+          "output_tokens": 345
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "There is no evidence of benefit from antibiotics for persisting acute purulent rhinitis in children with acute upper respiratory tract infections.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children with acute URTI and persisting acute purulent rhinitis. I: antibiotics. O: benefit (no evidence of benefit, a no-effect claim). The SOURCE TEXT covers children and adults with URTI/acute rhinosinusitis within the first 10 days, showing at most small early symptom improvements and no meaningful reduction in longer-term duration or complications. It mentions \"uncertain 'purulent rhinitis'\" only to say antibiotics are not recommended first-line. It does not address persisting acute purulent rhinitis, which is a specific subgroup and timeframe (persistence beyond the early phase). It also does not state that there is no evidence of benefit for that condition. The text's \"at most small, early improvements\" and its focus on early or viral URTI do not entail no benefit in persisting purulent rhinitis. POPULATION MISMATCH / ABSENT: the claim about persisting purulent rhinitis is not stated or directly entailed.",
+          "excerpts": [
+            "For adults and children with acute upper respiratory tract infections (URTI) or acute rhinosinusitis diagnosed within the first 10 days, randomized trials and meta-analyses show that antibiotics offer at most small, early improvements in symptoms compared with placebo and do not meaningfully reduce longer-term symptom duration or complications, while increasing adverse events; thus, antibiotics are generally not recommended as first-line therapy in early viral URTI or uncertain “purulent rhinitis,”"
+          ],
+          "status": "ok",
+          "input_tokens": 11145,
+          "output_tokens": 533
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "There is no evidence of benefit from antibiotics for persisting acute purulent rhinitis in adults.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults with persisting acute purulent rhinitis. I: antibiotics. Effect: no evidence of benefit. The SOURCE TEXT concerns URTI or acute rhinosinusitis diagnosed within the first 10 days (early viral URTI), and it only mentions \"uncertain purulent rhinitis\" in a recommendation about first-line therapy. It reports no trial data on persisting acute purulent rhinitis. It also does not address adults separately, and it says antibiotics offer \"at most small, early improvements in symptoms,\" which is not the same as no benefit for this condition. The population (persisting purulent rhinitis, which implies a longer duration) is not covered, so the ATOMIC FACT is NOT SUPPORTED (POPULATION MISMATCH / ABSENT).",
+          "excerpts": [
+            "For adults and children with acute upper respiratory tract infections (URTI) or acute rhinosinusitis diagnosed within the first 10 days, randomized trials and meta-analyses show that antibiotics offer at most small, early improvements in symptoms compared with placebo and do not meaningfully reduce longer-term symptom duration or complications, while increasing adverse events; thus, antibiotics are generally not recommended as first-line therapy in early viral URTI or uncertain “purulent rhinitis,”"
+          ],
+          "status": "ok",
+          "input_tokens": 11133,
+          "output_tokens": 479
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "Antibiotic treatment causes significant adverse effects in adults when given for the common cold.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults with the common cold. I: antibiotics. O: adverse effects. Effect: 'significant' adverse effects (magnitude qualifier). The SOURCE TEXT covers adults and children with acute URTI/rhinosinusitis, which is broad enough to cover adults with the common cold, and it says antibiotics increase adverse events. However, it gives no magnitude for that increase. It does not call the adverse events 'significant', 'substantial', or give any numerical estimate. Because the ATOMIC FACT includes a magnitude qualifier, a source that only says 'increasing adverse events' is a weaker statement and does not support it. EFFECT MISMATCH, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "randomized trials and meta-analyses show that antibiotics offer at most small, early improvements in symptoms compared with placebo and do not meaningfully reduce longer-term symptom duration or complications, while increasing adverse events"
+          ],
+          "status": "ok",
+          "input_tokens": 11128,
+          "output_tokens": 363
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "Antibiotics cause significant adverse effects in children and adults when given for acute purulent rhinitis.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children and adults with acute purulent rhinitis. I: antibiotics. O: adverse effects. Effect: harm with a magnitude of \"significant\". Certainty: stated plainly (\"cause\"). The SOURCE TEXT says antibiotics increase adverse events in adults and children with URTI or acute rhinosinusitis. It mentions \"purulent rhinitis\" only in the recommendation against first-line antibiotics, and it reports no adverse-event data for that condition. This is a POPULATION MISMATCH. The SOURCE TEXT also says only \"increasing adverse events\" with no magnitude, so \"significant\" is an EFFECT MISMATCH. The ATOMIC FACT is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "randomized trials and meta-analyses show that antibiotics offer at most small, early improvements in symptoms compared with placebo and do not meaningfully reduce longer-term symptom duration or complications, while increasing adverse events",
+            "antibiotics are generally not recommended as first-line therapy in early viral URTI or uncertain “purulent rhinitis,”"
+          ],
+          "status": "ok",
+          "input_tokens": 11133,
+          "output_tokens": 415
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "Routine use of antibiotics for the common cold is not recommended for children or adults.",
+          "decision": "SUPPORTED",
+          "reason": "P: children or adults with the common cold (acute viral URTI). I: routine antibiotic use. Claim: not recommended. The SOURCE TEXT covers adults and children with acute URTI and states antibiotics are generally not recommended as first-line therapy in early viral URTI, with supportive care preferred and antibiotics reserved for clear criteria or worsening features. This matches 'routine use not recommended', and the common cold is a viral URTI. The recommendation is supported by the findings of small early symptom benefit and increased adverse events. All elements are matched, so the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "antibiotics are generally not recommended as first-line therapy in early viral URTI or uncertain “purulent rhinitis,” and supportive care is preferred with escalation reserved for clear criteria or worsening alarm features."
+          ],
+          "status": "ok",
+          "input_tokens": 11125,
+          "output_tokens": 316
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "Routine use of antibiotics is not recommended for persisting acute purulent rhinitis in children with acute upper respiratory tract infections.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children with acute URTI and persisting acute purulent rhinitis. I: routine antibiotic use. Effect/recommendation: not recommended. The SOURCE TEXT does say antibiotics are generally not recommended for early viral URTI or uncertain \"purulent rhinitis\" in a population of adults and children. However, it concerns \"early\" URTI and \"uncertain\" purulent rhinitis, not \"persisting\" purulent rhinitis. It also leaves open escalation to antibiotics \"for clear criteria or worsening alarm features\", which could include persistent symptoms. The ATOMIC FACT's \"persisting\" qualifier is therefore not matched, and the population is narrowed to children only while the source covers adults and children. Because the source does not clearly address persisting rhinitis, this is POPULATION MISMATCH and ABSENT (the persistence qualifier is missing). The ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "antibiotics are generally not recommended as first-line therapy in early viral URTI or uncertain “purulent rhinitis,” and supportive care is preferred with escalation reserved for clear criteria or worsening alarm features."
+          ],
+          "status": "ok",
+          "input_tokens": 11144,
+          "output_tokens": 440
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "Routine use of antibiotics for persisting acute purulent rhinitis in adults is not recommended because there is no evidence of benefit and there is evidence of significant adverse effects.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults with persisting acute purulent rhinitis. I: routine antibiotics. Effect: not recommended; no evidence of benefit; significant adverse effects. The source covers adults and children with early URTI or acute rhinosinusitis (diagnosed within 10 days). It says antibiotics are generally not recommended first-line in early viral URTI or uncertain \"purulent rhinitis\", and that they do not meaningfully reduce longer-term symptoms or complications and increase adverse events. This partly matches the no-benefit claim. However, POPULATION/OUTCOME MISMATCH: the source concerns early (within 10 days) illness, not persisting purulent rhinitis, and does not address adults alone. EFFECT MISMATCH: the source says only \"increasing adverse events\", not \"significant\" adverse effects, and it reports at most small early symptom benefits rather than no evidence of benefit. So the claim as stated is not fully supported.",
+          "excerpts": [
+            "antibiotics offer at most small, early improvements in symptoms compared with placebo and do not meaningfully reduce longer-term symptom duration or complications, while increasing adverse events; thus, antibiotics are generally not recommended as first-line therapy in early viral URTI or uncertain “purulent rhinitis,”"
+          ],
+          "status": "ok",
+          "input_tokens": 11157,
+          "output_tokens": 466
+        }
+      ]
+    },
+    "10.1002/14651858.CD000547.pub3": {
+      "doi": "10.1002/14651858.CD000547.pub3",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "For women with uterine fibroids undergoing surgery, pretreatment with gonadotropin-hormone-releasing analogues may reduce uterine volume before surgery.",
+          "decision": "SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing surgery. I: preoperative GnRH analogues. O: uterine volume before surgery. Effect: reduction. Certainty: low (\"may\"). The SOURCE TEXT says preoperative treatment with GnRH agonists before fibroid surgery brings a reduction in fibroid volume (30-55%). Fibroid volume is a close proxy for uterine volume, and the plain statement of benefit is at least as certain as \"may\". The ATOMIC FACT has no comparator or magnitude to check. The population, intervention, outcome and effect direction are all covered. Therefore, the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Preoperative medical treatment before fibroid surgery, primarily using gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators like ulipristal acetate, offers significant benefits but also important risks that must be considered.",
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss"
+          ],
+          "status": "ok",
+          "input_tokens": 11533,
+          "output_tokens": 390
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "For women with uterine fibroids undergoing surgery, pretreatment with gonadotropin-hormone-releasing analogues may reduce uterine fibroid volume.",
+          "decision": "SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing surgery. I: preoperative GnRH analogues. O: fibroid volume. Effect: reduction. Certainty: low (\"may\"). The SOURCE TEXT says preoperative treatment with GnRH agonists (among others) offers benefits including reduction in fibroid volume (30-55%). This is a plain, stronger statement of the effect, so a weaker \"may reduce\" is covered. Population and intervention match (fibroid surgery, preoperative GnRH agonists). No comparator or magnitude is stated in the ATOMIC FACT. The SOURCE TEXT's moderate-quality evidence statement does not conflict. Therefore, the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Preoperative medical treatment before fibroid surgery, primarily using gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators like ulipristal acetate, offers significant benefits but also important risks that must be considered.",
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy)"
+          ],
+          "status": "ok",
+          "input_tokens": 11533,
+          "output_tokens": 437
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "For women with uterine fibroids undergoing surgery, pretreatment with gonadotropin-hormone-releasing analogues probably increases preoperative haemoglobin levels.",
+          "decision": "SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing surgery. I: preoperative GnRH analogues. O: preoperative haemoglobin levels. Effect: increase. Certainty: moderate (\"probably\"). The SOURCE TEXT says preoperative medical treatment, primarily GnRH agonists, brings benefits including correction of preoperative anemia and improved hemoglobin levels, and rates the evidence quality as moderate. This matches the population, intervention (GnRH agonists are GnRH analogues), outcome and direction. The stated moderate certainty is no weaker than \"probably\". The text does not separate GnRH agonists from ulipristal for this benefit, but the treatment is described as primarily GnRH agonists, so the claim is covered in context. The ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Preoperative medical treatment before fibroid surgery, primarily using gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators like ulipristal acetate, offers significant benefits",
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy), reduced operative time, lower blood transfusion requirements, correction of preoperative anemia through amenorrhea induction, and improved hemoglobin levels",
+            "The quality of evidence is moderate"
+          ],
+          "status": "ok",
+          "input_tokens": 11536,
+          "output_tokens": 508
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "For women with uterine fibroids who are undergoing surgery for their fibroids, pretreatment with gonadotropin-hormone-releasing analogues probably increases the number of adverse events.",
+          "decision": "SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing fibroid surgery. I: preoperative GnRH analogue pretreatment. O: adverse events. Effect: increase. Certainty: moderate (\"probably\"). The SOURCE TEXT is about preoperative medical treatment before fibroid surgery with GnRH agonists. It states that they \"cause\" hypoestrogenic side effects (hot flashes, bone mineral density loss, vaginal atrophy), which means more adverse events. This is a plain, confident statement, and the overall evidence is rated moderate. So the certainty is equal to or stronger than the ATOMIC FACT's \"probably\". The population, intervention, outcome, and effect direction all match. No comparator or magnitude is stated in the ATOMIC FACT, so none is required. Therefore the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "However, these treatments carry notable risks: GnRH agonists cause hypoestrogenic side effects including hot flashes, bone mineral density loss, and vaginal atrophy, limiting their use to short-term (typically 3 months) preoperative therapy;",
+            "The quality of evidence is moderate, derived primarily from retrospective studies, meta-analyses, and systematic reviews with heterogeneous outcomes;"
+          ],
+          "status": "ok",
+          "input_tokens": 11539,
+          "output_tokens": 469
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "Use of medical pretreatment with gonadotropin-hormone-releasing hormone analogues before hysterectomy for uterine fibroids may reduce the need for blood transfusions during the operation.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing hysterectomy. I: preoperative GnRH analogue pretreatment. O: need for blood transfusion during the operation. Effect: reduction. Certainty: low (\"may\"). The SOURCE TEXT says preoperative medical treatment before fibroid surgery (GnRH agonists and ulipristal) brings \"lower blood transfusion requirements\". Certainty is not the problem, because the plain statement is stronger than \"may\". Two other elements are not matched. The SOURCE TEXT never mentions hysterectomy; its only named procedures are laparoscopic myomectomy and hysteroscopic procedures. It also does not tie the transfusion benefit to GnRH analogues specifically, since the benefits are listed for GnRH agonists and ulipristal together. The statement is also not specific to intraoperative transfusion. The claim is therefore ABSENT, with a POPULATION/INTERVENTION MISMATCH.",
+          "excerpts": [
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy), reduced operative time, lower blood transfusion requirements, correction of preoperative anemia through amenorrhea induction, and improved hemoglobin levels"
+          ],
+          "status": "ok",
+          "input_tokens": 11542,
+          "output_tokens": 479
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "Use of medical pretreatment with gonadotropin-hormone-releasing hormone analogues before hysterectomy for uterine fibroids may reduce the operation time.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing hysterectomy. I: preoperative GnRH analogues. O: operation time. Effect: reduction. Certainty: low (\"may\"). The SOURCE TEXT says preoperative medical treatment (GnRH agonists and ulipristal) gives \"reduced operative time\", which matches the outcome and direction, and a plain statement is at least as strong as \"may\". However, the SOURCE TEXT covers fibroid surgery in general and mentions only myomectomy (laparoscopic) specifically. It never mentions hysterectomy. The operative time benefit is also not attributed to GnRH analogues alone, since ulipristal is bundled in. The hysterectomy population is therefore not covered, which makes this a POPULATION MISMATCH (and partly an ABSENT claim). Broader \"fibroid surgery\" could cover hysterectomy, but the SOURCE TEXT's surgical context centers on myomectomy and hysteroscopic procedures and the operative-time claim is not tied to GnRH analogues before hysterectomy specifically, so the claim is not directly entailed.",
+          "excerpts": [
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy), reduced operative time, lower blood transfusion requirements"
+          ],
+          "status": "ok",
+          "input_tokens": 11533,
+          "output_tokens": 498
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "Medical pretreatment with gonadotropin-hormone-releasing hormone analogues or selective progesterone receptor modulators before hysterectomy for uterine fibroids may reduce postoperative morbidity in women.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing hysterectomy. I: preoperative GnRH analogues or SPRMs. O: postoperative morbidity. Effect: reduction. Certainty: low (\"may\"). The SOURCE TEXT covers preoperative GnRH agonists and ulipristal acetate before fibroid surgery, which broadly includes hysterectomy. It says the benefits \"collectively can... reduce perioperative complications,\" which is vague. Perioperative complications are not clearly the same as postoperative morbidity. The text names laparoscopic myomectomy as the only specific procedure, and its stated benefits are surrogate or intraoperative outcomes. It reports no hysterectomy-specific data on postoperative morbidity. It also notes that GnRH agonists may cause incomplete removal and higher recurrence, and that evidence is inconsistent. So the postoperative morbidity outcome and the hysterectomy population are not clearly established. This is an OUTCOME MISMATCH and ABSENT.",
+          "excerpts": [
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy), reduced operative time, lower blood transfusion requirements, correction of preoperative anemia through amenorrhea induction, and improved hemoglobin levels, which collectively can facilitate less invasive surgical approaches and reduce perioperative complications."
+          ],
+          "status": "ok",
+          "input_tokens": 11550,
+          "output_tokens": 525
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "Selective progesterone receptor modulators probably reduce uterine volume before surgery in women with uterine fibroids who are undergoing surgery for uterine fibroids.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing fibroid surgery. I: selective progesterone receptor modulators (SPRMs) preoperatively. O: uterine volume before surgery. Effect: reduction. Certainty: moderate (\"probably\"). The SOURCE TEXT says preoperative medical treatment, which is primarily GnRH agonists and SPRMs like ulipristal acetate, has benefits including reduction in fibroid volume. However, it pools the two drug classes and does not attribute the volume reduction specifically to SPRMs. The only SPRM-specific statement is about hepatotoxicity risks. Fibroid volume is also not the same as uterine volume. The text also expresses inconsistent evidence for routine preoperative therapy. Because the SPRM-specific effect on uterine volume is not stated, this is INTERVENTION MISMATCH and OUTCOME MISMATCH, and the fact is ABSENT from the text.",
+          "excerpts": [
+            "Preoperative medical treatment before fibroid surgery, primarily using gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators like ulipristal acetate, offers significant benefits but also important risks that must be considered.",
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy)"
+          ],
+          "status": "ok",
+          "input_tokens": 11533,
+          "output_tokens": 506
+        },
+        {
+          "fact_index": 8,
+          "atomic_fact": "Selective progesterone receptor modulators, such as ulipristal acetate, probably increase haemoglobin level before surgery in women with uterine fibroids.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women with uterine fibroids having surgery. I: selective progesterone receptor modulators (e.g., ulipristal acetate). O: haemoglobin level before surgery. Effect: increase. Certainty: moderate (\"probably\"). The SOURCE TEXT lists \"improved hemoglobin levels\" as a benefit of preoperative medical treatment, which is described as \"primarily using\" GnRH agonists and SPRMs. However, the benefit is attributed to the combined class of preoperative treatments, not specifically to SPRMs/ulipristal acetate. The text does not say which agent improves hemoglobin, and it names only risks (hepatotoxicity) for ulipristal acetate. Attributing the hemoglobin benefit to SPRMs requires inference (INTERVENTION MISMATCH / ABSENT). Also, the timing (haemoglobin level before surgery) is not clearly specified. The ATOMIC FACT is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "Preoperative medical treatment before fibroid surgery, primarily using gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators like ulipristal acetate, offers significant benefits but also important risks that must be considered.",
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy), reduced operative time, lower blood transfusion requirements, correction of preoperative anemia through amenorrhea induction, and improved hemoglobin levels"
+          ],
+          "status": "ok",
+          "input_tokens": 11529,
+          "output_tokens": 571
+        },
+        {
+          "fact_index": 9,
+          "atomic_fact": "Selective progesterone receptor modulators may reduce fibroid volume in women with uterine fibroids undergoing surgery for uterine fibroids.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing fibroid surgery. I: selective progesterone receptor modulators (SPRMs), i.e., preoperative treatment. O: fibroid volume. Effect: reduction. Certainty: low (\"may\"). The SOURCE TEXT lists \"reduction in fibroid volume (30-55%)\" as a benefit of preoperative medical treatment as a whole, which is primarily GnRH agonists and SPRMs such as ulipristal acetate. It never attributes the volume reduction to SPRMs specifically; the 30-55% figure is not tied to either drug class. The only drug-specific statements are GnRH agonist side effects and ulipristal hepatotoxicity. Linking the volume reduction to SPRMs would require an inference, so this is an INTERVENTION MISMATCH (a combined class of treatments rather than SPRMs alone). The fact is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "Preoperative medical treatment before fibroid surgery, primarily using gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators like ulipristal acetate, offers significant benefits but also important risks that must be considered.",
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy)..."
+          ],
+          "status": "ok",
+          "input_tokens": 11527,
+          "output_tokens": 506
+        },
+        {
+          "fact_index": 10,
+          "atomic_fact": "Selective progesterone receptor modulators, such as ulipristal acetate, may reduce fibroid-related bleeding in women with uterine fibroids undergoing surgery.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women with uterine fibroids undergoing surgery. I: selective progesterone receptor modulators (e.g., ulipristal acetate). O: fibroid-related bleeding. Effect: reduction. Certainty: low (\"may\"). The SOURCE TEXT lumps SPRMs and GnRH agonists together as preoperative treatment with benefits such as decreased intraoperative blood loss and amenorrhea induction. However, these benefits are not attributed to SPRMs specifically; the only specific figure (97 mL reduction in blood loss) is for laparoscopic myomectomy without naming the drug. The only SPRM-specific statement concerns hepatotoxicity risks. The outcome \"fibroid-related bleeding\" (e.g., heavy menstrual bleeding) is also different from intraoperative blood loss. Supporting the claim would need inference about which agent produced which benefit, so the intervention-outcome link is ABSENT (INTERVENTION MISMATCH / OUTCOME MISMATCH).",
+          "excerpts": [
+            "Preoperative medical treatment before fibroid surgery, primarily using gonadotropin-releasing hormone (GnRH) agonists and selective progesterone receptor modulators like ulipristal acetate, offers significant benefits but also important risks that must be considered.",
+            "The benefits include reduction in fibroid volume (30-55%), decreased intraoperative blood loss (by approximately 97 mL in laparoscopic myomectomy), reduced operative time, lower blood transfusion requirements, correction of preoperative anemia through amenorrhea induction, and improved hemoglobin levels"
+          ],
+          "status": "ok",
+          "input_tokens": 11535,
+          "output_tokens": 584
+        },
+        {
+          "fact_index": 11,
+          "atomic_fact": "The certainty of the evidence on the benefits and risks of pretreatment with gonadotropin-hormone-releasing analogues and selective progesterone receptor modulators, such as ulipristal acetate, before surgery for uterine fibroids is moderate to low.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women undergoing surgery for uterine fibroids. I: preoperative GnRH analogues and selective progesterone receptor modulators such as ulipristal acetate. O: benefits and risks. Certainty: the ATOMIC FACT names an explicit range, \"moderate to low\". The SOURCE TEXT gives the population, intervention and outcomes, but it rates the quality of evidence as \"moderate\" only. It says high-quality RCTs are limited, which is not an explicit \"low\" rating. Per the explicit-rating rule, a named range must match the SOURCE TEXT's rating, and \"moderate to low\" is not supported by \"moderate\" alone. This is a CERTAINTY MISMATCH, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "The quality of evidence is moderate, derived primarily from retrospective studies, meta-analyses, and systematic reviews with heterogeneous outcomes; high-quality prospective randomized controlled trials remain limited"
+          ],
+          "status": "ok",
+          "input_tokens": 11563,
+          "output_tokens": 381
+        }
+      ]
+    },
+    "10.1002/14651858.CD001920.pub4": {
+      "doi": "10.1002/14651858.CD001920.pub4",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "Physical rehabilitation for people recovering from stroke likely improves recovery of function after stroke.",
+          "decision": "SUPPORTED",
+          "reason": "P: people recovering from stroke. I: physical rehabilitation. O: recovery of function. Effect: improvement. Certainty: moderate (\"likely\"). The SOURCE TEXT states that physical rehabilitation \"effectively improves motor function, balance, and ADL across all stages of recovery\". The context is stroke, given the mentions of \"post-stroke\" and stroke rehabilitation timing. Motor function, balance and ADL fall under the broader outcome \"function\". The ATOMIC FACT does not specify a comparator, mix of components or mobility, so no mismatch arises there. The SOURCE TEXT's plain, confident wording is at least as strong as \"likely\". The ATOMIC FACT is therefore SUPPORTED.",
+          "excerpts": [
+            "Physical rehabilitation effectively improves motor function, balance, and activities of daily living (ADL) across all stages of recovery"
+          ],
+          "status": "ok",
+          "input_tokens": 11430,
+          "output_tokens": 336
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "Physical rehabilitation using a mix of different treatment components likely improves recovery of mobility after stroke.",
+          "decision": "NOT SUPPORTED",
+          "reason": "INTERVENTION MISMATCH, OUTCOME MISMATCH. The ATOMIC FACT states: P: people recovering from stroke. I: physical rehabilitation using a mix of different treatment components. O: recovery of mobility. Effect: improvement. Certainty: moderate (\"likely\"). The SOURCE TEXT says physical rehabilitation improves motor function, balance and ADL, which is a plain, high-certainty statement, so certainty would pass. However, it never says rehabilitation uses a mix of different treatment components. It does not state an effect of physical rehabilitation on mobility specifically either; mobility appears only in the telerehabilitation/home-based non-inferiority statement, which concerns delivery models and not the effect of rehabilitation itself. Motor function, balance and ADL are not the same outcome as mobility. The defining intervention feature and the outcome are therefore not matched, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "Physical rehabilitation effectively improves motor function, balance, and activities of daily living (ADL) across all stages of recovery",
+            "home-based and telerehabilitation models have demonstrated non-inferiority to conventional in-clinic care for improving ADL and mobility"
+          ],
+          "status": "ok",
+          "input_tokens": 11433,
+          "output_tokens": 456
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "Additional physical rehabilitation delivered as an adjunct to usual physical rehabilitation after stroke may provide added benefits for people after stroke.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people after stroke. I: additional physical rehabilitation delivered as an adjunct to usual physical rehabilitation. C: usual physical rehabilitation alone. O: added benefits (unspecified). Certainty: low (\"may provide\"). The SOURCE TEXT says rehabilitation improves outcomes and that higher doses and intensities generally yield superior motor outcomes in the subacute and chronic phases. It never describes additional rehabilitation as an adjunct to usual rehabilitation, and it reports no comparison of extra therapy against usual therapy alone. Higher dose or intensity is not the same as additional adjunct therapy, and the text notes that excessive intensity in the acute phase may impede recovery. The claim is therefore ABSENT, with INTERVENTION MISMATCH and COMPARATOR MISMATCH.",
+          "excerpts": [
+            "In the subacute and chronic phases, higher doses and intensities of therapy generally yield superior motor outcomes, with some guidelines suggesting 30–60 minutes daily; however, finding the optimal \"dose\" remains a challenge"
+          ],
+          "status": "ok",
+          "input_tokens": 11447,
+          "output_tokens": 405
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "Physical rehabilitation approaches that focus on functional task training may be useful for improving function and mobility in people recovering from stroke.",
+          "decision": "SUPPORTED",
+          "reason": "P: people recovering from stroke. I: physical rehabilitation focused on functional (task-specific) training. O: function and mobility. Effect: beneficial, with certainty 'may be useful' (low). The SOURCE TEXT refers to the 'clear benefit of task-specific treatments' and says physical rehabilitation effectively improves motor function, balance and ADL after stroke. Task-specific treatment is a reasonable match for functional task training. Function and mobility are covered by motor function and ADL. The ATOMIC FACT's 'may be useful' is weaker than the SOURCE TEXT's confident wording, so certainty is not overstated. The SOURCE TEXT lists virtual reality, robotics and constraint-induced movement therapy as examples of task-specific treatments, which is slightly different from functional task training, but the broader category claim of clear benefit covers it. Therefore the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Multidisciplinary delivery involving physiotherapists and nurses is standard, yet the specific impact of provider type is less distinct than the clear benefit of task-specific treatments (e.g., virtual reality, robotics, constraint-induced movement therapy).",
+            "Physical rehabilitation effectively improves motor function, balance, and activities of daily living (ADL) across all stages of recovery"
+          ],
+          "status": "ok",
+          "input_tokens": 11440,
+          "output_tokens": 479
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "Neurophysiological approaches to physical rehabilitation after stroke may be no different in effectiveness from other physical rehabilitation approaches after stroke.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT. The ATOMIC FACT's elements: P: people after stroke. I: neurophysiological approaches to physical rehabilitation. C: other physical rehabilitation approaches. Effect: no difference in effectiveness, with low certainty (\"may\"). The SOURCE TEXT never mentions neurophysiological approaches (e.g., Bobath/NDT, PNF) and does not compare them with other physical rehabilitation approaches. The nearest statement concerns provider type and the benefit of task-specific treatments, which is a different intervention and comparison. It also does not support a finding of no difference between rehabilitation approaches. Topical overlap with stroke rehabilitation alone is not support.",
+          "excerpts": [
+            "Multidisciplinary delivery involving physiotherapists and nurses is standard, yet the specific impact of provider type is less distinct than the clear benefit of task-specific treatments (e.g., virtual reality, robotics, constraint-induced movement therapy)."
+          ],
+          "status": "ok",
+          "input_tokens": 11449,
+          "output_tokens": 364
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "Substantial heterogeneity in the evidence on the effectiveness of physical rehabilitation approaches for improving function and mobility in people recovering from stroke reduces certainty.",
+          "decision": "SUPPORTED",
+          "reason": "P: people recovering from stroke. I: physical rehabilitation approaches. O: function and mobility (motor function, balance, ADL, mobility). Certainty: the evidence is less certain because of substantial heterogeneity. The SOURCE TEXT is about stroke rehabilitation and names \"high heterogeneity in study protocols\" among the \"limitations in the evidence\". High heterogeneity matches \"substantial heterogeneity\". Presenting it as a limitation of the evidence implies that it reduces certainty. The text covers motor function, balance, ADL and mobility, which fits \"function and mobility\". The text does not use the word \"certainty\", so reading heterogeneity as reducing certainty takes a small inference. The inference is reasonable, because the text lists heterogeneity as a limitation of the evidence base. All PICO elements match, and no contradictory or stronger claim is present.",
+          "excerpts": [
+            "Limitations in the evidence include high heterogeneity in study protocols, inconsistent definitions of \"dose,\" and a need for more robust data on long-term retention of functional gains."
+          ],
+          "status": "ok",
+          "input_tokens": 11456,
+          "output_tokens": 397
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "The evidence on physical rehabilitation approaches for people recovering from stroke mainly comes from small studies of these physical rehabilitation interventions.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT. The ATOMIC FACT claims that the evidence on physical rehabilitation for people recovering from stroke mainly comes from small studies (P: stroke survivors; I: physical rehabilitation approaches; claim about study size). The SOURCE TEXT lists evidence limitations as high heterogeneity in study protocols, inconsistent definitions of dose, and a need for more robust long-term data. It never mentions small studies or small sample sizes. Heterogeneity and a need for more robust data do not entail that the evidence mainly comes from small studies, so the claim is not supported.",
+          "excerpts": [
+            "Limitations in the evidence include high heterogeneity in study protocols, inconsistent definitions of \"dose,\" and a need for more robust data on long-term retention of functional gains."
+          ],
+          "status": "ok",
+          "input_tokens": 11446,
+          "output_tokens": 298
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "There are important differences between study populations in the evidence on physical rehabilitation approaches for improving function and mobility in people recovering from stroke.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT. The ATOMIC FACT is not an effect claim. It states only that there are important differences between study populations in the evidence on physical rehabilitation for function and mobility after stroke (P: people recovering from stroke; I: physical rehabilitation approaches; O: function and mobility). The SOURCE TEXT mentions heterogeneity in study protocols and inconsistent definitions of dose, which concern the intervention and not the study populations. It also notes that rural survivors may use community rehabilitation differently, but that describes service utilization, not differences between study populations in the evidence. Nothing states or entails differences between study populations, so the claim is NOT SUPPORTED.",
+          "excerpts": [
+            "Limitations in the evidence include high heterogeneity in study protocols, inconsistent definitions of \"dose,\" and a need for more robust data on long-term retention of functional gains."
+          ],
+          "status": "ok",
+          "input_tokens": 11442,
+          "output_tokens": 324
+        },
+        {
+          "fact_index": 8,
+          "atomic_fact": "There are important differences between the physical rehabilitation interventions included in the evidence on physical rehabilitation approaches for people recovering from stroke.",
+          "decision": "SUPPORTED",
+          "reason": "P: people recovering from stroke. I: physical rehabilitation approaches. The ATOMIC FACT is a non-effect statement saying the interventions in the evidence differ in important ways. The SOURCE TEXT reports high heterogeneity in study protocols and inconsistent definitions of dose. It also describes variation in timing, intensity, delivery model (home-based, telerehabilitation, in-clinic), provider type and task-specific treatment types. Together these directly support differences between the interventions in the evidence base. Unlike a population-difference claim, this one concerns the interventions, and the heterogeneity in protocols matches it. No effect or certainty claim is made, so none needs matching.",
+          "excerpts": [
+            "Limitations in the evidence include high heterogeneity in study protocols, inconsistent definitions of \"dose,\"",
+            "In the subacute and chronic phases, higher doses and intensities of therapy generally yield superior motor outcomes",
+            "Multidisciplinary delivery involving physiotherapists and nurses is standard, yet the specific impact of provider type is less distinct than the clear benefit of task-specific treatments"
+          ],
+          "status": "ok",
+          "input_tokens": 11444,
+          "output_tokens": 402
+        },
+        {
+          "fact_index": 9,
+          "atomic_fact": "Studies on physical rehabilitation approaches for people after stroke that were published since November 2022 are unlikely to alter existing conclusions about the effectiveness of these physical rehabilitation approaches for improving function and mobility after stroke.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT. The ATOMIC FACT claims that studies published since November 2022 are unlikely to alter existing conclusions on physical rehabilitation for function and mobility after stroke. Its elements are P: people after stroke; I: physical rehabilitation approaches; O: function and mobility; and a claim about the effect of newer studies (published since November 2022) on existing conclusions. The SOURCE TEXT says nothing about publication dates, newer studies, or the stability of conclusions. It only notes evidence limitations and a need for more robust long-term data, which does not entail that new studies are unlikely to change conclusions. If anything, the call for more robust data points the other way. The claim is therefore not supported.",
+          "excerpts": [
+            "Limitations in the evidence include high heterogeneity in study protocols, inconsistent definitions of \"dose,\" and a need for more robust data on long-term retention of functional gains."
+          ],
+          "status": "ok",
+          "input_tokens": 11475,
+          "output_tokens": 334
+        },
+        {
+          "fact_index": 10,
+          "atomic_fact": "Future updates to evidence on the effectiveness of physical rehabilitation approaches for improving function and mobility after stroke should involve consensus discussion amongst stakeholders.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT. The ATOMIC FACT is a call for future research: updates to the evidence should involve consensus discussion amongst stakeholders. The SOURCE TEXT only lists evidence limitations (heterogeneity in protocols, inconsistent definitions of \"dose\", a need for more robust long-term data). It never mentions stakeholder consensus discussion or recommends how future updates should be conducted. A discussion of limitations does not imply that future research is needed in this specific form, so the claim is not supported.",
+          "excerpts": [
+            "Limitations in the evidence include high heterogeneity in study protocols, inconsistent definitions of \"dose,\" and a need for more robust data on long-term retention of functional gains."
+          ],
+          "status": "ok",
+          "input_tokens": 11455,
+          "output_tokens": 271
+        },
+        {
+          "fact_index": 11,
+          "atomic_fact": "Consensus discussion amongst stakeholders in stroke rehabilitation aims to ensure that the most relevant questions about physical rehabilitation after stroke are explored for optimal decision-making.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT. The ATOMIC FACT is a background/methodological statement: consensus discussion among stakeholders in stroke rehabilitation aims to ensure the most relevant questions about physical rehabilitation are explored for optimal decision-making. The SOURCE TEXT only covers the effects, timing, intensity, delivery and evidence limitations of physical rehabilitation after stroke. It never mentions stakeholder consensus, priority-setting or question formulation. Topical overlap (physical rehabilitation after stroke) alone is not support.",
+          "excerpts": [],
+          "status": "ok",
+          "input_tokens": 11462,
+          "output_tokens": 225
+        }
+      ]
+    },
+    "10.1002/14651858.CD002042.pub6": {
+      "doi": "10.1002/14651858.CD002042.pub6",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "A restrictive red blood cell transfusion strategy significantly decreased the proportion of adults and children exposed to red blood cell transfusion across most clinical contexts compared with a liberal transfusion strategy.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults and children. I: restrictive RBC transfusion strategy. C: liberal strategy. O: proportion exposed to RBC transfusion. Effect: significant decrease across most clinical contexts. Certainty: plain statement (high). The SOURCE TEXT supports the intervention, comparator, outcome, effect size (\"markedly reducing RBC exposure\" matches \"significantly decreased\") and scope (\"across most stable patient groups\"). However, it never mentions children or any pediatric population. The ATOMIC FACT claims the effect holds for both adults and children, and the SOURCE TEXT does not state or entail this. This is a POPULATION MISMATCH, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "Multiple high-quality trials and reviews show that restrictive hemoglobin (Hb ~7–8 g/dL) transfusion thresholds lead to similar short-term survival as liberal thresholds (Hb ~9–10 g/dL) across most stable patient groups, while markedly reducing RBC exposure",
+            "consistently fewer units are transfused under restrictive protocols"
+          ],
+          "status": "ok",
+          "input_tokens": 12208,
+          "output_tokens": 420
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "In most clinical contexts involving patients with anaemia across various clinical conditions, there was no evidence that a restrictive red blood cell transfusion strategy causes harm compared with a liberal red blood cell transfusion strategy.",
+          "decision": "SUPPORTED",
+          "reason": "P: patients across various clinical conditions (anaemia/transfusion candidates), in most contexts. I: restrictive RBC transfusion strategy. C: liberal strategy. O: harm (mortality, complications). Effect: no evidence of harm (a no-effect claim, so certainty wording need not match). The SOURCE TEXT states that restrictive thresholds give similar survival and no significant difference in mortality or major complications across most stable patient groups, and that most evidence indicates restrictive thresholds are as safe as liberal ones. It also notes caveats in specific populations (e.g. acute MI), which fits the ATOMIC FACT's \"most clinical contexts\" qualifier. The PICO elements and the no-harm effect match, so the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Multiple high-quality trials and reviews show that restrictive hemoglobin (Hb ~7–8 g/dL) transfusion thresholds lead to similar short-term survival as liberal thresholds (Hb ~9–10 g/dL) across most stable patient groups, while markedly reducing RBC exposure",
+            "Meta-analyses of RCTs find no significant difference in ~30-day mortality or major complications (e.g. infections, organ failure) between restrictive and liberal strategies",
+            "In summary, most evidence indicates restrictive Hb thresholds are as safe as liberal thresholds (with the advantage of less transfusion)"
+          ],
+          "status": "ok",
+          "input_tokens": 12214,
+          "output_tokens": 515
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "Neurocritically ill patients have better neurological outcomes at 6 to 12 months with a liberal red blood cell transfusion strategy than with a restrictive red blood cell transfusion strategy.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: neurocritically ill patients. I: liberal RBC transfusion strategy. C: restrictive strategy. O: neurological outcomes at 6 to 12 months. Effect: better outcomes with liberal. Certainty: stated plainly (high). The SOURCE TEXT says neurocritical care trials showed better neurologic outcomes with more liberal Hb targets, which matches population, intervention, comparator and direction. However, it gives no time frame for the neurologic outcomes, so the 6 to 12 month follow-up in the ATOMIC FACT is absent (OUTCOME MISMATCH). The source also says the evidence is sparse or inconclusive in neurologic injury subgroups, which weakens the firm certainty the ATOMIC FACT expresses (CERTAINTY MISMATCH). Therefore the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "neurocritical care trials have shown better neurologic outcomes (albeit unchanged short-term mortality) with more liberal Hb targets"
+          ],
+          "status": "ok",
+          "input_tokens": 12205,
+          "output_tokens": 387
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "Further research is needed on outcomes of restrictive versus liberal red blood cell transfusion strategies other than mortality.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research on outcomes of restrictive vs liberal RBC transfusion other than mortality. The SOURCE TEXT does call for further trials, but only to address gaps in specific patient categories and in integrating non-Hb (physiologic) triggers. It does not say more research is needed on non-mortality outcomes of restrictive vs liberal strategies. It also reports data on non-mortality outcomes (major complications, neurologic outcomes, rebleeding), so it does not identify them as a gap. A call for research on a different area does not support this one. ABSENT.",
+          "excerpts": [
+            "but uncertainties persist for specific patient categories and for integrating non–Hb triggers, underscoring the need for further trials to resolve these gaps."
+          ],
+          "status": "ok",
+          "input_tokens": 12179,
+          "output_tokens": 287
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "Further research is needed to determine how optimal red blood cell transfusion strategies, including restrictive and liberal transfusion thresholds and the use of physiological triggers, should be modified for patients with different types of acute bleeding.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: patients with different types of acute bleeding. I/C: restrictive vs liberal thresholds and physiological triggers. Claim: further research is needed on how strategies should be modified for these patients. The SOURCE TEXT does call for further trials for specific patient categories and for integrating non-Hb triggers. However, the call is generic and is not specific to acute bleeding. It names subgroups such as cardiovascular disease, neurologic injury and hematologic malignancy, not acute bleeding. Its only mention of bleeding (GI hemorrhage) says restrictive transfusion had favorable outcomes in limited trials, with no call for research there. A need for research on acute bleeding patients is therefore not explicitly stated, so this is ABSENT (population not matched).",
+          "excerpts": [
+            "In summary, most evidence indicates restrictive Hb thresholds are as safe as liberal thresholds (with the advantage of less transfusion) , but uncertainties persist for specific patient categories and for integrating non–Hb triggers, underscoring the need for further trials to resolve these gaps.",
+            "In bleeding contexts (e.g. GI hemorrhage), smaller meta-analyses actually found favorable mortality or rebleeding outcomes with restrictive transfusion, although these data involve limited trials and potential bias"
+          ],
+          "status": "ok",
+          "input_tokens": 12212,
+          "output_tokens": 467
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "New research on red blood cell transfusion strategies for anaemic patients should recognise the limitations of using a single haemoglobin threshold for transfusion decisions across different clinical contexts.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a future-research recommendation: new research should recognise the limitations of a single Hb threshold across different clinical contexts. The SOURCE TEXT does call for further trials, but only to resolve gaps in specific patient categories and in integrating non-Hb triggers. It does not say that new trials should recognise the limitations of a single Hb threshold across contexts. It also concludes that restrictive thresholds are as safe as liberal ones. It does note context-specific caveats, but the evidence limitation and the specific research call are not stated, so the claim is ABSENT. Evidence limitations in an area do not imply a call for research on that point.",
+          "excerpts": [
+            "However, important caveats emerge in specific populations: for example, pooled data in acute myocardial infarction suggest higher cardiac death and 6-month mortality with restrictive transfusion",
+            "but uncertainties persist for specific patient categories and for integrating non–Hb triggers, underscoring the need for further trials to resolve these gaps."
+          ],
+          "status": "ok",
+          "input_tokens": 12200,
+          "output_tokens": 365
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "New research on red blood cell transfusion thresholds in anaemic patients should consider evaluating the use of physiological parameters to modify transfusion decisions.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: new RBC transfusion threshold research in anaemic patients should evaluate physiological parameters to modify transfusion decisions. The SOURCE TEXT says physiologic triggers (oxygen extraction ratio, lactate, ECG changes) are supported only by small studies and models, that no large trial has validated them, and that there are uncertainties \"for integrating non–Hb triggers, underscoring the need for further trials to resolve these gaps.\" This comes close to the ATOMIC FACT. However, the SOURCE TEXT's call for further trials is general, covering specific patient categories and non-Hb triggers. It never explicitly recommends that new research on transfusion thresholds in anaemic patients should evaluate physiological parameters to modify transfusion decisions. It also does not frame the population as anaemic patients. The guidance requires an explicit statement for future-research claims, and a statement of evidence limitations does not by itself imply this call. The claim is therefore ABSENT.",
+          "excerpts": [
+            "In practice, no large trial has yet validated using these physiologic criteria instead of or alongside Hb thresholds, so their impact on outcomes remains unproven.",
+            "but uncertainties persist for specific patient categories and for integrating non–Hb triggers, underscoring the need for further trials to resolve these gaps."
+          ],
+          "status": "ok",
+          "input_tokens": 12190,
+          "output_tokens": 483
+        }
+      ]
+    },
+    "10.1002/14651858.CD002122.pub3": {
+      "doi": "10.1002/14651858.CD002122.pub3",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "In individuals with endometriosis-associated pain, oral progestagens compared with placebo likely reduce overall pain.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: individuals with endometriosis-associated pain. I: oral progestagens. C: placebo. O: overall pain. Effect and certainty: \"likely reduce\" (moderate certainty). Population, comparator, and certainty match. The source says progestin-based treatments, including oral dienogest, produce meaningful reductions in chronic pelvic pain compared to placebo, and it rates the evidence as moderate quality. However, the intervention is a mismatch. The source's claim covers progestin-based treatments in general, which include depot injections and intrauterine systems, and does not separately state the effect of oral progestagens versus placebo. Dienogest is the only oral agent named. The source also notes that there are relatively few placebo-controlled RCTs. In addition, the outcome is narrower than the fact's \"overall pain\", since the source reports chronic pelvic pain. Support for oral progestagens versus placebo on overall pain would require further inference, so the fact is NOT SUPPORTED (INTERVENTION MISMATCH, OUTCOME MISMATCH).",
+          "excerpts": [
+            "Multiple studies, including randomized trials and meta-analyses, show that progestin-based treatments (e.g. oral dienogest, depot medroxyprogesterone, levonorgestrel intrauterine systems) produce meaningful reductions in chronic pelvic pain compared to placebo and are often as effective as other hormonal options",
+            "Given the moderate quality of evidence (due to heterogeneity and limited blinding in many studies)"
+          ],
+          "status": "ok",
+          "input_tokens": 12788,
+          "output_tokens": 539
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "In individuals with endometriosis-associated pain, treatment with oral progestagens compared with placebo likely reduces dysmenorrhoea.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: individuals with endometriosis-associated pain (matched). I: oral progestagens (the source covers progestins broadly, including oral dienogest). C: placebo (the source mentions placebo for chronic pelvic pain). O: dysmenorrhoea. Effect: likely reduces (moderate certainty). The source reports reductions in chronic pelvic pain and general endometriosis-related pain, but never mentions dysmenorrhoea specifically. Chronic pelvic pain is a different, broader outcome, and dysmenorrhoea is a specific subtype that cannot be inferred from it. Dysmenorrhoea is not mentioned anywhere. The source also does not isolate oral progestagens versus placebo for this outcome, since it pools several routes of administration. OUTCOME MISMATCH / ABSENT, so the fact is NOT SUPPORTED.",
+          "excerpts": [
+            "Multiple studies, including randomized trials and meta-analyses, show that progestin-based treatments (e.g. oral dienogest, depot medroxyprogesterone, levonorgestrel intrauterine systems) produce meaningful reductions in chronic pelvic pain compared to placebo and are often as effective as other hormonal options"
+          ],
+          "status": "ok",
+          "input_tokens": 12797,
+          "output_tokens": 442
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "In individuals with endometriosis-associated pain, oral progestagens compared with placebo may reduce pelvic pain.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: individuals with endometriosis-associated pain. I: oral progestagens. C: placebo. O: pelvic pain. Effect: reduction. Certainty: low (\"may reduce\"). The population, comparator, outcome and effect direction match. The source's wording is stronger than the fact's (\"produce meaningful reductions\", \"effective treatment\"), so the certainty requirement is met. The source text, however, discusses progestin-based treatments as a group, including depot medroxyprogesterone and levonorgestrel intrauterine systems. Oral progestagens alone are covered only by the example \"oral dienogest\". The source also says there have been \"relatively few placebo-controlled RCTs\", and that most within-group reductions came from non-placebo-controlled designs. The \"compared to placebo\" statement is thus not specifically tied to oral progestagens. The source does not separately support an oral-only claim against placebo. This is an INTERVENTION MISMATCH, since the source's intervention is a broader mix of routes and the fact restricts it to oral.",
+          "excerpts": [
+            "Multiple studies, including randomized trials and meta-analyses, show that progestin-based treatments (e.g. oral dienogest, depot medroxyprogesterone, levonorgestrel intrauterine systems) produce meaningful reductions in chronic pelvic pain compared to placebo and are often as effective as other hormonal options"
+          ],
+          "status": "ok",
+          "input_tokens": 12789,
+          "output_tokens": 502
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "For individuals with endometriosis-associated pain, the evidence on using oral progestagens as a treatment is less certain when oral progestagens are compared with other hormonal suppression strategies.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: individuals with endometriosis-associated pain. I: oral progestagens. C: other hormonal suppression strategies. O: pain relief/treatment effect. Certainty: uncertain (less certain evidence) for this specific comparison. The SOURCE TEXT says progestin-based treatments are \"often as effective as other hormonal options\", which is a fairly confident conclusion. It does not say that the evidence for oral progestagens versus other hormonal suppression is less certain. Its stated limitations (few placebo-controlled RCTs, heterogeneity, moderate quality overall) are general and not specific to this comparison. Its moderate-quality rating applies to the evidence as a whole, not to oral progestagens versus other hormonal suppression. It also covers progestins generally (depot, intrauterine), not oral progestagens alone. The uncertainty claim for this specific comparison is therefore ABSENT, and the confident conclusion about comparability to other hormonal options conflicts with it (CERTAINTY MISMATCH/CONTRADICTED).",
+          "excerpts": [
+            "Multiple studies, including randomized trials and meta-analyses, show that progestin-based treatments (e.g. oral dienogest, depot medroxyprogesterone, levonorgestrel intrauterine systems) produce meaningful reductions in chronic pelvic pain compared to placebo and are often as effective as other hormonal options",
+            "Given the moderate quality of evidence (due to heterogeneity and limited blinding in many studies) and gaps in long-term data, further high-quality trials would be valuable"
+          ],
+          "status": "ok",
+          "input_tokens": 12810,
+          "output_tokens": 558
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "The small number of studies for each comparison reduces the certainty of the evidence on oral progestagens as a treatment for endometriosis-associated pain.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT's elements are: P: people with endometriosis-associated pain; I: oral progestagens; Outcome: pain; Certainty: reduced because of the small number of studies for each comparison. The SOURCE TEXT says there are relatively few placebo-controlled RCTs, but this is not the same as a small number of studies per comparison, and it does not say that this reduces certainty. It attributes the moderate quality of evidence to heterogeneity and limited blinding, not to the number of studies per comparison. It also covers progestins in general (dienogest, DMPA, LNG-IUS) rather than oral progestagens specifically. This is ABSENT, with a CERTAINTY MISMATCH on the stated reason for downgrading.",
+          "excerpts": [
+            "There have been relatively few placebo-controlled RCTs, and earlier reviews had to rely on observational or open-label studies, introducing potential bias",
+            "Given the moderate quality of evidence (due to heterogeneity and limited blinding in many studies) and gaps in long-term data"
+          ],
+          "status": "ok",
+          "input_tokens": 12797,
+          "output_tokens": 380
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "There are limitations in the available information on oral progestagen treatment for endometriosis-associated pain in individuals with endometriosis.",
+          "decision": "SUPPORTED",
+          "reason": "P: individuals with endometriosis-associated pain. I: oral progestagen treatment. O: endometriosis-associated pain. Certainty/limitations: the evidence is limited. The SOURCE TEXT is about progestagen therapy for endometriosis pain and includes oral dienogest as an example. It explicitly states that the evidence has important limitations and uncertainties, including few placebo-controlled RCTs, potential bias, heterogeneity, limited blinding, and limited long-term data. The ATOMIC FACT is a general statement about limitations in the available information, and this matches. The SOURCE TEXT's broader progestagen coverage includes oral progestagens, so the population and intervention are covered. Therefore, the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Despite the overall positive outcomes, the evidence has important limitations and uncertainties.",
+            "There have been relatively few placebo-controlled RCTs, and earlier reviews had to rely on observational or open-label studies, introducing potential bias",
+            "Moreover, most studies assessed pain only during active treatment; data on long-term outcomes like pain recurrence or disease progression after stopping progestagens are limited",
+            "Given the moderate quality of evidence (due to heterogeneity and limited blinding in many studies) and gaps in long-term data"
+          ],
+          "status": "ok",
+          "input_tokens": 12791,
+          "output_tokens": 469
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "Current evidence on the use of oral progestagens for the treatment of endometriosis-associated pain describes a balance between the efficacy of progestagen treatment and its adverse effects.",
+          "decision": "SUPPORTED",
+          "reason": "P: people with endometriosis-associated pain. I: oral progestagens (the source covers progestin therapies, including oral dienogest, so oral progestagens are included). O: efficacy (pain relief) and adverse effects. Effect: a balance or trade-off between benefit and harm; no magnitude or certainty rating is stated. The source says progestagen therapy gives significant pain relief but also notable side effects, and calls irregular bleeding and other mild side effects 'common trade-offs for pain relief'. It also refers to the 'balance of benefits and harms'. This directly matches the claim of a balance between efficacy and adverse effects. The source covers progestagens more broadly, and that category includes oral progestagens, so there is no population, intervention or outcome mismatch. Therefore, the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Progestagen therapy provides significant relief from endometriosis-associated pain but also comes with notable side effects.",
+            "Patients should be counseled that irregular bleeding and other mild side effects are common trade-offs for pain relief, and some may need to try different progestin formulations to balance efficacy and tolerability.",
+            "Given the moderate quality of evidence (due to heterogeneity and limited blinding in many studies) and gaps in long-term data, further high-quality trials would be valuable to confirm optimal regimens and clarify the balance of benefits and harms over extended use"
+          ],
+          "status": "ok",
+          "input_tokens": 12808,
+          "output_tokens": 499
+        }
+      ]
+    },
+    "10.1002/14651858.CD002243.pub5": {
+      "doi": "10.1002/14651858.CD002243.pub5",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "In children and adults with sepsis, corticosteroid treatment probably reduces 28-day mortality.",
+          "decision": "SUPPORTED",
+          "reason": "P: children and adults with sepsis. I: corticosteroid treatment. O: 28-day mortality. Effect: reduction. Certainty: moderate (\"probably\"). The SOURCE TEXT states that corticosteroids \"probably\" reduce 28-day mortality in sepsis, with consistent effects across children and adults, and that this is supported by moderate certainty evidence. Every PICO element matches and the certainty is the same, so the ATOMIC FACT is SUPPORTED. The subgroup with increased mortality (gram-negative septic shock) does not contradict the overall claim.",
+          "excerpts": [
+            "Corticosteroids probably provide short-term benefits in sepsis by reducing 28-day mortality (by approximately 10%) and reliably increasing shock reversal within 7 days, with consistent effects observed across both children and adults in large meta-analyses involving thousands of patients.",
+            "mortality reduction is supported by moderate certainty evidence from large trials"
+          ],
+          "status": "ok",
+          "input_tokens": 11351,
+          "output_tokens": 354
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "Corticosteroids probably reduce 90-day mortality in patients with sepsis.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: patients with sepsis. I: corticosteroids. O: 90-day mortality. Effect: reduction. Certainty: moderate (\"probably\"). The SOURCE TEXT supports a probable reduction only in 28-day mortality, which is a different time frame (OUTCOME MISMATCH). It says mortality outcomes beyond three months are uncertain, and 90 days is about three months, so it gives no support for a probable 90-day reduction. Because of the outcome time frame mismatch and the stated uncertainty (CONTRADICTED in part), the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "Corticosteroids probably provide short-term benefits in sepsis by reducing 28-day mortality (by approximately 10%)",
+            "Long-term mortality outcomes beyond three months remain uncertain."
+          ],
+          "status": "ok",
+          "input_tokens": 11346,
+          "output_tokens": 317
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "In children and adults with sepsis, treatment with corticosteroids probably reduces hospital mortality.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children and adults with sepsis (matched). I: corticosteroids (matched). O: hospital mortality. Effect: reduction. Certainty: moderate (\"probably\"). The SOURCE TEXT reports a reduction in 28-day mortality with moderate-certainty evidence, and says nothing about hospital mortality. These are different outcomes with different time frames. A 28-day mortality finding does not entail a hospital mortality finding, and the text calls only longer-term outcomes uncertain. OUTCOME MISMATCH (also ABSENT for hospital mortality), so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "Corticosteroids probably provide short-term benefits in sepsis by reducing 28-day mortality (by approximately 10%) and reliably increasing shock reversal within 7 days, with consistent effects observed across both children and adults in large meta-analyses involving thousands of patients.",
+            "Long-term mortality outcomes beyond three months remain uncertain."
+          ],
+          "status": "ok",
+          "input_tokens": 11351,
+          "output_tokens": 374
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "The evidence that systemic corticosteroids reduce mortality in children and adults with sepsis is of moderate certainty.",
+          "decision": "SUPPORTED",
+          "reason": "P: children and adults with sepsis. I: corticosteroids (systemic, implied by the general context of sepsis treatment with hydrocortisone equivalent dosing). O: mortality. Certainty: explicit rating of moderate. The SOURCE TEXT says corticosteroids probably reduce 28-day mortality with consistent effects across both children and adults, and states that mortality reduction is supported by moderate certainty evidence. The population, intervention, outcome and explicit moderate certainty rating all match. Systemic administration is reasonably covered by the mention of hydrocortisone-equivalent daily dosing. Therefore, the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Corticosteroids probably provide short-term benefits in sepsis by reducing 28-day mortality (by approximately 10%) and reliably increasing shock reversal within 7 days, with consistent effects observed across both children and adults in large meta-analyses involving thousands of patients.",
+            "Critically, evidence quality varies by outcome: mortality reduction is supported by moderate certainty evidence from large trials"
+          ],
+          "status": "ok",
+          "input_tokens": 11357,
+          "output_tokens": 399
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "In children and adults with sepsis, treatment with corticosteroids may shorten intensive care unit length of stay.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT / OUTCOME MISMATCH. The ATOMIC FACT's population is children and adults with sepsis, the intervention is corticosteroids, and the outcome is intensive care unit length of stay (effect: shortening, certainty: low, \"may\"). The SOURCE TEXT covers the same population and intervention but reports other outcomes: 28-day mortality, shock reversal within 7 days, hyperglycemia, hypernatremia, neuromuscular weakness, and long-term mortality. It never mentions ICU length of stay or any length-of-stay outcome. Topical overlap alone is not support, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "Corticosteroids probably provide short-term benefits in sepsis by reducing 28-day mortality (by approximately 10%) and reliably increasing shock reversal within 7 days, with consistent effects observed across both children and adults in large meta-analyses involving thousands of patients."
+          ],
+          "status": "ok",
+          "input_tokens": 11354,
+          "output_tokens": 364
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "In children and adults with sepsis, treatment with systemic corticosteroids may shorten hospital length of stay.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT / OUTCOME MISMATCH. The ATOMIC FACT's PICO: P: children and adults with sepsis; I: systemic corticosteroids; O: hospital length of stay; Effect: shortening; Certainty: low (\"may\"). The SOURCE TEXT covers the population and intervention, but its benefits are 28-day mortality and shock reversal within 7 days. Harms discussed are hyperglycemia, hypernatremia and neuromuscular weakness. It never mentions hospital length of stay, so this outcome is absent. Topical overlap on corticosteroids in sepsis is not enough, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "Corticosteroids probably provide short-term benefits in sepsis by reducing 28-day mortality (by approximately 10%) and reliably increasing shock reversal within 7 days, with consistent effects observed across both children and adults in large meta-analyses involving thousands of patients."
+          ],
+          "status": "ok",
+          "input_tokens": 11354,
+          "output_tokens": 368
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "Corticosteroid treatment for sepsis may result in little or no difference in the risk of superinfection in children and adults with sepsis.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children and adults with sepsis. I: corticosteroids. O: superinfection risk. Effect: little or no difference, with low certainty (\"may\"). The SOURCE TEXT never mentions superinfection or infection risk as an outcome. It lists harms such as hyperglycemia, hypernatremia and neuromuscular weakness, and does not report a null effect on superinfection. The outcome is therefore ABSENT, which is an OUTCOME MISMATCH, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "However, these benefits must be weighed against important harms, including increased risk of hyperglycemia and hypernatremia (moderate to low certainty evidence) and potential neuromuscular weakness."
+          ],
+          "status": "ok",
+          "input_tokens": 11361,
+          "output_tokens": 286
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "The effect of corticosteroid treatment on the risk of muscle weakness in children and adults with sepsis is uncertain.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children and adults with sepsis. I: corticosteroids. O: muscle weakness (neuromuscular weakness). Certainty: uncertain effect (very low). The SOURCE TEXT calls neuromuscular weakness a \"potential\" harm and says adverse effects overall rest on low-certainty findings limited by imprecision. It never says the effect on muscle weakness is uncertain. It lists neuromuscular weakness among \"important harms\" and gives no outcome-specific certainty for it. The general low-certainty statement for adverse effects is not the same as the very low certainty or uncertainty the ATOMIC FACT states. Supporting the claim would need extra inference, so this is a CERTAINTY MISMATCH, and the claim is partly ABSENT.",
+          "excerpts": [
+            "However, these benefits must be weighed against important harms, including increased risk of hyperglycemia and hypernatremia (moderate to low certainty evidence) and potential neuromuscular weakness.",
+            "Critically, evidence quality varies by outcome: mortality reduction is supported by moderate certainty evidence from large trials, while adverse effects are based on low-certainty findings limited by imprecision."
+          ],
+          "status": "ok",
+          "input_tokens": 11358,
+          "output_tokens": 427
+        },
+        {
+          "fact_index": 8,
+          "atomic_fact": "The effects of continuous administration of corticosteroids compared with intermittent bolus administration in children and adults with sepsis are uncertain.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children and adults with sepsis. I: continuous corticosteroid administration. C: intermittent bolus administration. Effect/Certainty: uncertain. The SOURCE TEXT never compares continuous infusion with intermittent bolus dosing. It discusses corticosteroids versus (implicitly) no corticosteroids, an optimal daily dose, and combination therapies. The only uncertainty it expresses concerns long-term mortality beyond three months, which is a different comparison and outcome. The comparator is therefore ABSENT, which is a COMPARATOR MISMATCH, and the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "The optimal dose appears to be approximately 260 mg/day hydrocortisone equivalent, and combination therapies (HAT) should be avoided."
+          ],
+          "status": "ok",
+          "input_tokens": 11362,
+          "output_tokens": 310
+        }
+      ]
+    },
+    "10.1002/14651858.CD002769.pub6": {
+      "doi": "10.1002/14651858.CD002769.pub6",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "The effects of non-invasive positive pressure ventilation in people with cystic fibrosis during pulmonary exacerbations are uncertain.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with cystic fibrosis, specifically during pulmonary exacerbations. I: NIPPV. Certainty: the fact claims the effects are uncertain. The SOURCE TEXT never mentions pulmonary exacerbations. It asserts clear benefits (\"provides significant physiological benefits\") and \"high-quality evidence\" for use as a bridge to transplant. The only uncertainty it expresses concerns long-term survival with early (normocapnic) initiation, which is a different population and outcome. This is ABSENT for the exacerbation population, and the source's confident conclusions conflict with the claim of uncertainty (CONTRADICTED), so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "Non-invasive positive pressure ventilation (NIPPV) in people with cystic fibrosis (pwCF) provides significant physiological benefits, particularly in reducing work of breathing and improving gas exchange",
+            "High-quality evidence supports NIPPV as a bridge to transplant in severe disease",
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation"
+          ],
+          "status": "ok",
+          "input_tokens": 11285,
+          "output_tokens": 433
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "The effects of non-invasive positive pressure ventilation in people with cystic fibrosis who are in stable conditions are uncertain.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with cystic fibrosis in stable conditions. I: NIPPV. Effect/Certainty: effects are uncertain (very low certainty). The SOURCE TEXT asserts clear, confident benefits (\"provides significant physiological benefits\", \"High-quality evidence supports NIPPV as a bridge to transplant\"). It does not say that effects in stable CF are uncertain. It notes only limited evidence on long-term survival for early (normocapnic) initiation and small trial sizes, which is a narrower and different claim. It does not mention stable patients as a population. The confident conclusions conflict with the claim of uncertainty, so it is CONTRADICTED and the claim is also ABSENT for the stable-population uncertainty.",
+          "excerpts": [
+            "Non-invasive positive pressure ventilation (NIPPV) in people with cystic fibrosis (pwCF) provides significant physiological benefits, particularly in reducing work of breathing and improving gas exchange",
+            "High-quality evidence supports NIPPV as a bridge to transplant in severe disease, where it stabilizes respiratory status and improves sleep quality.",
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation"
+          ],
+          "status": "ok",
+          "input_tokens": 11282,
+          "output_tokens": 459
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "Current evidence on the effects of non-invasive positive pressure ventilation in people with cystic fibrosis is based on studies that included few participants.",
+          "decision": "SUPPORTED",
+          "reason": "P: people with cystic fibrosis. I: non-invasive positive pressure ventilation. Claim: the evidence base comes from studies with few participants (small sample sizes). The SOURCE TEXT says the evidence base on NIPPV in pwCF is limited by small sample sizes in randomized trials, which matches 'studies that included few participants'. There is no effect-size or certainty claim in the ATOMIC FACT that could mismatch. The ATOMIC FACT is therefore SUPPORTED.",
+          "excerpts": [
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation, highlighting a gap that future research should address."
+          ],
+          "status": "ok",
+          "input_tokens": 11285,
+          "output_tokens": 268
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "Current evidence on the effects of non-invasive positive pressure ventilation in people with cystic fibrosis is based on studies that assessed few critical outcomes.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with cystic fibrosis. I: NIPPV. Claim: the evidence is based on studies that assessed few critical outcomes (a limitation of the evidence base). The SOURCE TEXT says the evidence base is limited by small sample sizes and a scarcity of long-term survival data for early (normocapnic) initiation. This is a narrow gap about one outcome (long-term survival) in one subgroup (early initiation). It does not say that studies assessed few critical outcomes overall. The source also reports many outcomes (work of breathing, gas exchange, sleep quality, adherence, dyspnea, quality of life), which does not suggest few outcomes were assessed. The ATOMIC FACT is therefore ABSENT and NOT SUPPORTED.",
+          "excerpts": [
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation, highlighting a gap that future research should address."
+          ],
+          "status": "ok",
+          "input_tokens": 11291,
+          "output_tokens": 356
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "Current evidence on the effects of non-invasive positive pressure ventilation in people with cystic fibrosis is based on studies that had methodological limitations.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT. P: people with cystic fibrosis. I: NIPPV. Certainty/evidence quality: the evidence is based on studies with methodological limitations. The SOURCE TEXT says the evidence base is limited by small sample sizes and scarce long-term survival data. It does not mention methodological limitations, risk of bias, or poor study design. Small sample size alone does not entail methodological limitations. The text also asserts \"High-quality evidence supports NIPPV as a bridge to transplant\", which works against a general claim of methodological limitations. The ATOMIC FACT is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation, highlighting a gap that future research should address."
+          ],
+          "status": "ok",
+          "input_tokens": 11288,
+          "output_tokens": 311
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "High-quality studies with longer interventions are needed to better estimate the effects of non-invasive positive pressure ventilation on airway clearance in people with cystic fibrosis.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT. The ATOMIC FACT calls for high-quality studies with longer interventions to estimate the effects of NIPPV on airway clearance in people with CF. The SOURCE TEXT's call for future research concerns long-term survival data for early (normocapnic) initiation, not airway clearance. It mentions airway clearance only to say NIPPV's role as an adjunct is primarily symptom relief rather than enhanced sputum yield, and it does not call for longer or higher-quality studies on that outcome. The text also describes high-quality evidence for NIPPV as a bridge to transplant. The future-research claim about airway clearance must be stated explicitly, and it is not, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation, highlighting a gap that future research should address."
+          ],
+          "status": "ok",
+          "input_tokens": 11295,
+          "output_tokens": 350
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "High-quality studies with longer interventions are needed to better estimate the effects of non-invasive positive pressure ventilation during nocturnal ventilation in people with cystic fibrosis.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with cystic fibrosis. I: NIPPV during nocturnal ventilation. Other elements: a call for high-quality studies with longer interventions. The SOURCE TEXT does say future research should address a gap, but that gap is long-term survival data for early (normocapnic) initiation. It does not mention nocturnal ventilation, longer-duration interventions, or the need for high-quality studies to better estimate effects. It even states that high-quality evidence supports NIPPV as a bridge to transplant. A call for a specific kind of future research must be stated explicitly, and this one is not. The claim is therefore ABSENT, and the intervention (nocturnal ventilation) and outcome focus do not match.",
+          "excerpts": [
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation, highlighting a gap that future research should address."
+          ],
+          "status": "ok",
+          "input_tokens": 11299,
+          "output_tokens": 335
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "High-quality studies with longer interventions are needed to better estimate the effects of non-invasive positive pressure ventilation during exercise in patients with cystic fibrosis.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT / INTERVENTION and OUTCOME MISMATCH. The ATOMIC FACT calls for high-quality studies with longer interventions on NIPPV during exercise in people with cystic fibrosis. The SOURCE TEXT's call for future research concerns long-term survival data for early (normocapnic) NIPPV initiation. It does not mention exercise, longer interventions, or a need for higher-quality studies. It even states that high-quality evidence supports NIPPV as a bridge to transplant. The research gap named in the SOURCE TEXT differs from the one in the ATOMIC FACT, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation, highlighting a gap that future research should address."
+          ],
+          "status": "ok",
+          "input_tokens": 11294,
+          "output_tokens": 331
+        },
+        {
+          "fact_index": 8,
+          "atomic_fact": "High-quality studies with longer interventions are needed to better estimate the effects of non-invasive positive pressure ventilation for other applications in people with cystic fibrosis.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ATOMIC FACT breakdown: P: people with cystic fibrosis. I: NIPPV 'for other applications' (beyond those already studied). Claim: a call for high-quality, longer-duration studies to better estimate effects. The SOURCE TEXT does say future research should address a gap, but that gap is specifically the scarcity of long-term survival data for early (normocapnic) initiation. It does not call for high-quality studies with longer interventions, nor for research on 'other applications' of NIPPV. It also states that high-quality evidence already supports NIPPV as a bridge to transplant, which does not match a general call for high-quality studies. A call for specific future research must be explicit, and this one is only partly overlapping, so the claim is ABSENT: the scope (other applications) and the call for longer, high-quality interventions are not stated.",
+          "excerpts": [
+            "The evidence base is limited by small sample sizes in randomized trials and a scarcity of long-term survival data for early (normocapnic) initiation, highlighting a gap that future research should address."
+          ],
+          "status": "ok",
+          "input_tokens": 11293,
+          "output_tokens": 377
+        }
+      ]
+    },
+    "10.1002/14651858.CD002974.pub3": {
+      "doi": "10.1002/14651858.CD002974.pub3",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "The effects of high-frequency oscillatory ventilation on failed therapy in infants born at 35 weeks’ gestation or more with severe respiratory failure due to lung disease requiring mechanical ventilation are very uncertain.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: infants ≥35 weeks with severe respiratory failure due to lung disease requiring mechanical ventilation (matched). I: HFOV (matched). Outcome: failed therapy (not mentioned). Certainty: very uncertain. The SOURCE TEXT discusses mortality, chronic lung disease, air leaks, oxygenation and brain injury, but never reports \"failed therapy\" (e.g., treatment failure or need for rescue or ECMO) as an outcome, so this is an OUTCOME MISMATCH/ABSENT. The certainty is also not matched for that outcome. The text says evidence is \"limited and heterogeneous\" and gives a mix of confident statements, which does not equate to \"very uncertain\" for failed therapy specifically. The ATOMIC FACT is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "high‑frequency oscillatory ventilation (HFOV) has not shown a consistent mortality or major morbidity advantage over modern conventional ventilation (CV), although evidence is limited and heterogeneous.",
+            "outcome reporting is inconsistent"
+          ],
+          "status": "ok",
+          "input_tokens": 12460,
+          "output_tokens": 410
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "High-frequency oscillatory ventilation may increase mortality in near-term or term infants born at 35 weeks’ gestation or more with severe pulmonary dysfunction requiring mechanical ventilation.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: near-term/term infants ≥35 weeks with severe respiratory failure requiring mechanical ventilation (matched). I: HFOV (matched). O: mortality. Effect: possible increase in mortality (harm, low certainty). The SOURCE TEXT reports no mortality advantage and similar survival between HFOV and CV. The only harm signal it mentions is increased brain injury (severe IVH and PVL), not mortality. It never suggests that HFOV may increase mortality. This is an OUTCOME MISMATCH, and the claim is CONTRADICTED by the report of similar survival. The ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "high‑frequency oscillatory ventilation (HFOV) has not shown a consistent mortality or major morbidity advantage over modern conventional ventilation (CV)",
+            "found no reduction in death or chronic lung disease with HFOV and reported higher rates of severe intraventricular hemorrhage and periventricular leukomalacia compared with CV",
+            "generally reported similar survival between HFOV and CV",
+            "it has not reliably reduced mortality or long‑term morbidity compared with optimized CV, and early signals of increased brain injury in older trials"
+          ],
+          "status": "ok",
+          "input_tokens": 12453,
+          "output_tokens": 442
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "Based on currently available evidence, we are unable to support or refute the use of high-frequency oscillatory ventilation in near-term or term infants with severe pulmonary dysfunction requiring mechanical ventilation.",
+          "decision": "SUPPORTED",
+          "reason": "P: near-term or term infants with severe pulmonary dysfunction (respiratory failure) requiring mechanical ventilation. I: HFOV. Certainty: uncertain, so evidence is insufficient to support or refute use. The SOURCE TEXT covers the population (late preterm and term infants ≥34-35 weeks with severe respiratory failure requiring mechanical ventilation) and the intervention (HFOV). It conveys uncertainty: no consistent advantage over conventional ventilation, limited and heterogeneous evidence, and a need for further trials to determine whether any subgroup benefits. It also notes possible harms (brain injury signals in older trials) and possible benefits (oxygenation, air leaks), which fits being unable to support or refute use. It does not assert a clear conclusion, so there is no contradiction. The ATOMIC FACT is therefore SUPPORTED.",
+          "excerpts": [
+            "high‑frequency oscillatory ventilation (HFOV) has not shown a consistent mortality or major morbidity advantage over modern conventional ventilation (CV), although evidence is limited and heterogeneous.",
+            "Further contemporary, adequately powered RCTs restricted to late‑preterm and term infants using standardized lung‑protective CV protocols, modern HFOV devices, and long‑term neurodevelopmental assessment are needed to determine whether any specific subgroups derive a meaningful survival or morbidity benefit from HFOV.",
+            "HFOV should be viewed primarily as an alternative rescue or lung‑protective strategy rather than a clearly superior mode"
+          ],
+          "status": "ok",
+          "input_tokens": 12454,
+          "output_tokens": 559
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "Further randomized controlled trials are needed on the effects of high-frequency oscillatory ventilation versus conventional ventilation in near-term or term infants with severe pulmonary dysfunction who require mechanical ventilation for severe respiratory failure.",
+          "decision": "SUPPORTED",
+          "reason": "x",
+          "excerpts": [
+            "Further contemporary, adequately powered RCTs restricted to late‑preterm and term infants using standardized lung‑protective CV protocols, modern HFOV devices, and long‑term neurodevelopmental assessment are needed to determine whether any specific subgroups derive a meaningful survival or morbidity benefit from HFOV.",
+            "Across randomized and observational studies in late preterm and term infants (generally ≥34–35 weeks’ gestation) with severe respiratory failure requiring mechanical ventilation, high‑frequency oscillatory ventilation (HFOV) has not shown a consistent mortality or major morbidity advantage over modern conventional ventilation (CV)"
+          ],
+          "status": "ok",
+          "input_tokens": 12467,
+          "output_tokens": 269
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "Further randomized controlled trials should be stratified by underlying lung disease when assessing high-frequency oscillatory ventilation versus conventional ventilation in near-term or term infants with severe pulmonary dysfunction requiring mechanical ventilation.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: near-term or term infants with severe pulmonary dysfunction requiring mechanical ventilation. I/C: HFOV versus conventional ventilation. The claim is a call for future research: RCTs should be stratified by underlying lung disease. The SOURCE TEXT does call for further RCTs in late-preterm and term infants, but it asks for adequate power, standardized lung-protective CV protocols, modern HFOV devices, and long-term neurodevelopmental assessment. It never says trials should be stratified by underlying lung disease. It mentions that some trials were in meconium aspiration syndrome, pulmonary hypertension, or pneumonia, and that subgroups may benefit, but it does not recommend stratification by lung disease. A future-research claim must be stated explicitly, so this specific recommendation is ABSENT.",
+          "excerpts": [
+            "Further contemporary, adequately powered RCTs restricted to late‑preterm and term infants using standardized lung‑protective CV protocols, modern HFOV devices, and long‑term neurodevelopmental assessment are needed to determine whether any specific subgroups derive a meaningful survival or morbidity benefit from HFOV."
+          ],
+          "status": "ok",
+          "input_tokens": 12468,
+          "output_tokens": 426
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "Further randomized controlled trials should include long-term neurodevelopmental outcomes when assessing high-frequency oscillatory ventilation versus conventional mechanical ventilation in near-term or term infants with severe pulmonary dysfunction requiring mechanical ventilation.",
+          "decision": "SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research, not an effect claim. P: near-term or term infants with severe pulmonary dysfunction requiring mechanical ventilation. I/C: HFOV vs conventional mechanical ventilation. O: long-term neurodevelopmental outcomes in future RCTs. The SOURCE TEXT explicitly says further RCTs restricted to late-preterm and term infants, comparing modern HFOV with standardized lung-protective CV and including long-term neurodevelopmental assessment, are needed. It also notes that long-term neurodevelopmental follow-up is sparse. This matches the population (late-preterm/term infants with severe respiratory failure requiring ventilation), the comparison, and the outcome. The SOURCE TEXT states the need for future research explicitly, so the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "Further contemporary, adequately powered RCTs restricted to late‑preterm and term infants using standardized lung‑protective CV protocols, modern HFOV devices, and long‑term neurodevelopmental assessment are needed to determine whether any specific subgroups derive a meaningful survival or morbidity benefit from HFOV.",
+            "long‑term neurodevelopmental follow‑up in this gestational‑age group is sparse."
+          ],
+          "status": "ok",
+          "input_tokens": 12476,
+          "output_tokens": 470
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "There is a need for studies comparing newer forms of conventional ventilation with high-frequency oscillatory ventilation in near-term or term infants with severe respiratory failure due to lung disease requiring mechanical ventilation.",
+          "decision": "SUPPORTED",
+          "reason": "P: near-term/term infants with severe respiratory failure due to lung disease requiring mechanical ventilation. I/C: HFOV vs newer (modern lung-protective) conventional ventilation. Claim: need for future studies. The SOURCE TEXT explicitly calls for contemporary RCTs in late-preterm and term infants using standardized lung-protective CV protocols and modern HFOV devices, which means comparing newer conventional ventilation with HFOV. It also notes the population is infants with severe respiratory failure due to lung disease requiring mechanical ventilation. All elements are matched, and the future research need is stated explicitly.",
+          "excerpts": [
+            "Further contemporary, adequately powered RCTs restricted to late‑preterm and term infants using standardized lung‑protective CV protocols, modern HFOV devices, and long‑term neurodevelopmental assessment are needed to determine whether any specific subgroups derive a meaningful survival or morbidity benefit from HFOV."
+          ],
+          "status": "ok",
+          "input_tokens": 12457,
+          "output_tokens": 360
+        }
+      ]
+    },
+    "10.1002/14651858.CD003333.pub4": {
+      "doi": "10.1002/14651858.CD003333.pub4",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "In adults with systolic heart failure who are in sinus rhythm, oral anticoagulation with warfarin compared to platelet inhibition with aspirin probably has little to no effect on all-cause mortality.",
+          "decision": "SUPPORTED",
+          "reason": "P: adults with systolic heart failure in sinus rhythm. The source covers adults with heart failure in sinus rhythm, and its evidence focuses on heart failure with reduced ejection fraction, which is systolic heart failure. I: oral anticoagulation with warfarin. C: aspirin (platelet inhibition). O: all-cause mortality. Effect: little to no effect. The source reports comparable effects, no significant difference, and identical 21.9% rates with RR 1.00. Certainty: moderate (\"probably\"). The source states moderate-certainty evidence for mortality, which matches. All elements are matched, so the ATOMIC FACT is SUPPORTED.",
+          "excerpts": [
+            "In adults with heart failure in sinus rhythm, oral anticoagulants (OAC) with warfarin and antiplatelet agents with aspirin show comparable effects on all-cause mortality, with no significant difference between treatments (21.9% for both groups, relative risk 1.00)[1][2].",
+            "The evidence quality is moderate-certainty for mortality and non-fatal cardiovascular events, based on four randomized controlled trials with 3,663 participants focused on heart failure with reduced ejection fraction[1]."
+          ],
+          "status": "ok",
+          "input_tokens": 11453,
+          "output_tokens": 437
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "In adults with systolic heart failure in sinus rhythm, treatment with the oral anticoagulant warfarin probably reduces non-fatal cardiovascular events compared with antiplatelet agents.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults with systolic heart failure in sinus rhythm. I: warfarin. C: antiplatelet agents. O: non-fatal cardiovascular events. Effect: reduction. Certainty: moderate (\"probably\"). The source supports the intervention, outcome, effect direction and certainty (\"probably reduces\"). The source also ties the evidence to heart failure with reduced ejection fraction, which is systolic heart failure. However, the comparator is aspirin in the source (\"compared to aspirin\"), while the atomic fact states \"antiplatelet agents\" generally. The source does say \"antiplatelet agents with aspirin\", and its evidence base was aspirin comparisons, so this is nearly matched. Even so, the population statement for the main claim is \"adults with heart failure\" (not explicitly systolic), and the link to HFrEF appears only in the evidence description. Since the effect claim is specifically aspirin versus warfarin, and the source does not state that this applies to antiplatelet agents as a class, the comparator is narrower than the atomic fact's. This is a COMPARATOR MISMATCH: the source supports aspirin only, not antiplatelet agents broadly.",
+          "excerpts": [
+            "In adults with heart failure in sinus rhythm, oral anticoagulants (OAC) with warfarin and antiplatelet agents with aspirin show comparable effects on all-cause mortality",
+            "However, OAC with warfarin probably reduces the risk of non-fatal cardiovascular events including stroke compared to aspirin (6.6% vs. 8.3%, relative risk 0.79)[1][2]",
+            "based on four randomized controlled trials with 3,663 participants focused on heart failure with reduced ejection fraction[1]"
+          ],
+          "status": "ok",
+          "input_tokens": 11452,
+          "output_tokens": 616
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "In adults with systolic heart failure in sinus rhythm, treatment with the oral anticoagulant warfarin probably increases the risk of major bleeding complications compared with treatment with antiplatelet agents.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults with systolic heart failure (HFrEF) in sinus rhythm. I: warfarin (OAC). C: antiplatelet agents. O: major bleeding. Effect: increased risk. Certainty: moderate (\"probably\"). The population, intervention, outcome and direction match. The source says warfarin \"substantially increases\" major bleeding compared with aspirin, a plain statement that is at least as firm as \"probably\". The comparator differs: the source specifies aspirin, which is a subtype of antiplatelet agents, and the source's heading states \"antiplatelet agents with aspirin\", so this is acceptable. The population is also acceptable, since the source discusses heart failure in sinus rhythm with reduced ejection fraction. The decisive problem is the certainty statement: the source gives moderate-certainty only for mortality and non-fatal cardiovascular events, and does not give a rating for major bleeding. The source does not say \"probably\" for bleeding either, but a plain \"increases\" is a stronger claim than the ATOMIC FACT's, so it would pass. However, the explicit certainty rating in the source excludes bleeding from the moderate-certainty statement, which leaves the ATOMIC FACT's moderate certainty for bleeding without direct support. This ambiguity about the certainty rating for the bleeding outcome means the claim is not cleanly entailed, so it is judged NOT SUPPORTED (CERTAINTY MISMATCH).",
+          "excerpts": [
+            "The critical trade-off is that warfarin substantially increases the risk of major bleeding complications compared to aspirin (relative risk 2.00, with annual major bleeding rates of approximately 2% for warfarin versus 1% for aspirin)[1][2].",
+            "The evidence quality is moderate-certainty for mortality and non-fatal cardiovascular events, based on four randomized controlled trials with 3,663 participants focused on heart failure with reduced ejection fraction[1]."
+          ],
+          "status": "ok",
+          "input_tokens": 11454,
+          "output_tokens": 693
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "In adults with systolic heart failure in sinus rhythm, treatment with the oral anticoagulant warfarin probably has little to no effect on mortality compared to treatment with the antiplatelet agent aspirin; a similar pattern was observed for warfarin versus clopidogrel but with lower certainty.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ATOMIC FACT breakdown. P: adults with systolic heart failure in sinus rhythm. I: warfarin. C: aspirin, and also clopidogrel. O: mortality. Effect: little to no difference. Certainty: probably (moderate) for warfarin vs aspirin, lower for warfarin vs clopidogrel. The warfarin vs aspirin part is matched: the SOURCE TEXT reports no significant difference in all-cause mortality (RR 1.00), moderate certainty, in heart failure with reduced ejection fraction (systolic) in sinus rhythm. However, the ATOMIC FACT also claims a similar pattern for warfarin versus clopidogrel with lower certainty. The SOURCE TEXT never mentions clopidogrel. That second claim is ABSENT (COMPARATOR MISMATCH), so the ATOMIC FACT as a whole is NOT SUPPORTED.",
+          "excerpts": [
+            "In adults with heart failure in sinus rhythm, oral anticoagulants (OAC) with warfarin and antiplatelet agents with aspirin show comparable effects on all-cause mortality, with no significant difference between treatments (21.9% for both groups, relative risk 1.00)[1][2].",
+            "The evidence quality is moderate-certainty for mortality and non-fatal cardiovascular events, based on four randomized controlled trials with 3,663 participants focused on heart failure with reduced ejection fraction[1]."
+          ],
+          "status": "ok",
+          "input_tokens": 11486,
+          "output_tokens": 528
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "In adults with systolic heart failure in sinus rhythm, treatment with the oral anticoagulant warfarin probably reduces non-fatal cardiovascular events compared to treatment with the antiplatelet agent clopidogrel (based on low-certainty evidence).",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults with systolic heart failure in sinus rhythm (matched by 'heart failure with reduced ejection fraction' in sinus rhythm). I: warfarin. C: clopidogrel. O: non-fatal cardiovascular events. Effect: probably reduces. Certainty: low-certainty evidence. COMPARATOR MISMATCH: the SOURCE TEXT compares warfarin with aspirin, not clopidogrel, and never mentions a warfarin versus clopidogrel comparison. CERTAINTY MISMATCH: the SOURCE TEXT rates the evidence moderate-certainty for non-fatal cardiovascular events, while the ATOMIC FACT names low-certainty evidence. The ATOMIC FACT is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "OAC with warfarin probably reduces the risk of non-fatal cardiovascular events including stroke compared to aspirin (6.6% vs. 8.3%, relative risk 0.79)[1][2]",
+            "The evidence quality is moderate-certainty for mortality and non-fatal cardiovascular events"
+          ],
+          "status": "ok",
+          "input_tokens": 11474,
+          "output_tokens": 413
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "In adults with systolic heart failure in sinus rhythm, treatment with the oral anticoagulant warfarin probably increases the risk of major bleeding complications compared to treatment with the antiplatelet agent clopidogrel, though the evidence for the comparison with clopidogrel is of lower certainty.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults with systolic heart failure in sinus rhythm. I: warfarin. C: clopidogrel. O: major bleeding. Effect: increased risk. Certainty: probably (moderate), with lower certainty for the clopidogrel comparison. The SOURCE TEXT only compares warfarin with aspirin for major bleeding and says nothing about clopidogrel. It also does not state that evidence for a clopidogrel comparison is of lower certainty. COMPARATOR MISMATCH and ABSENT. The population is also described as heart failure with reduced ejection fraction, which matches systolic heart failure, but the missing clopidogrel comparison is decisive. Therefore, NOT SUPPORTED.",
+          "excerpts": [
+            "The critical trade-off is that warfarin substantially increases the risk of major bleeding complications compared to aspirin (relative risk 2.00, with annual major bleeding rates of approximately 2% for warfarin versus 1% for aspirin)[1][2]."
+          ],
+          "status": "ok",
+          "input_tokens": 11486,
+          "output_tokens": 368
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "There are currently no data on the effects of oral anticoagulants compared to antiplatelet agents in people with heart failure with preserved ejection fraction who are in sinus rhythm.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with heart failure with preserved ejection fraction (HFpEF) in sinus rhythm. I/C: oral anticoagulants vs antiplatelet agents. O: effects (a claim of no available data). Effect/Certainty: absence of evidence. The SOURCE TEXT says the trials focused on heart failure with reduced ejection fraction, which is compatible with there being no HFpEF data. However, it never states that there are no data in HFpEF. It does not mention preserved ejection fraction at all, and it does not say the evidence is restricted to HFrEF. Concluding that HFpEF data are absent would require inference. The claim is therefore ABSENT, and the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "based on four randomized controlled trials with 3,663 participants focused on heart failure with reduced ejection fraction[1]",
+            "the restriction of evidence to patients in sinus rhythm, which may limit generalizability"
+          ],
+          "status": "ok",
+          "input_tokens": 11444,
+          "output_tokens": 356
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "There are no randomized controlled trial data on the utility of non-vitamin K antagonist oral anticoagulants compared to antiplatelet agents in adults with heart failure who are in sinus rhythm.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: adults with heart failure in sinus rhythm. I: non-vitamin K antagonist oral anticoagulants (NOACs). C: antiplatelet agents. O: utility (efficacy/safety) from RCT data. Effect/Certainty: a claim of absent RCT evidence. The SOURCE TEXT does not state that RCT data on NOACs versus antiplatelets are lacking. It says rivaroxaban shows similar patterns of reduced stroke risk and increased major bleeding compared to antiplatelets, which implies some comparative evidence exists and conflicts with the claim of no data. The call for research on newer anticoagulants does not say there are no RCTs. The only absence it mentions is the lack of adequately powered dedicated heart failure trials, which is a different claim. Reasons: ABSENT and CONTRADICTED.",
+          "excerpts": [
+            "Similar patterns emerge with other OAC agents like rivaroxaban, which reduce stroke risk but increase major bleeding risk compared to antiplatelets[4].",
+            "Additional research comparing newer anticoagulant agents and examining subgroups at different bleeding risk levels would strengthen the evidence base for clinical decision-making."
+          ],
+          "status": "ok",
+          "input_tokens": 11452,
+          "output_tokens": 435
+        }
+      ]
+    },
+    "10.1002/14651858.CD003477.pub5": {
+      "doi": "10.1002/14651858.CD003477.pub5",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "Providing people with dementia with at least five sessions of a music-based therapeutic intervention probably improves depressive symptoms at the end of treatment, compared to usual care.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with dementia. I: music-based therapeutic intervention of at least five sessions. C: usual care. O: depressive symptoms at end of treatment. Effect: improvement. Certainty: moderate (\"probably\"). The source supports the population, the music-based intervention, the outcome (depression reduced at the end of therapy) and the direction of effect, and its high-quality, plain-statement certainty is stronger than \"probably\", so certainty passes. However, the ATOMIC FACT specifies a dose of at least five sessions and a comparator of usual care. The source text mentions neither a minimum number of sessions nor any comparison with usual care. These are an INTERVENTION MISMATCH (missing defining feature) and a COMPARATOR MISMATCH (no comparator stated), so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "High-quality evidence demonstrates that music therapy significantly reduces depression and anxiety (emotional well-being/mood) and alleviates behavioural symptoms such as agitation and disruptive behaviours at the end of therapy."
+          ],
+          "status": "ok",
+          "input_tokens": 11414,
+          "output_tokens": 402
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "Providing people with dementia with at least five sessions of a music-based therapeutic intervention may improve overall behavioural problems at the end of treatment, compared to usual care.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with dementia (matched). I: music-based therapeutic intervention with at least five sessions. C: usual care. O: overall behavioural problems at end of treatment. Certainty: low (\"may improve\"). The source supports that music-based interventions alleviate behavioural symptoms (agitation, disruptive behaviours) at the end of therapy, and its certainty is stronger than \"may\", so those elements are fine. However, the source never mentions a minimum of at least five sessions (an intervention dose feature), and it never states usual care as the comparator. These are missing PICO elements, so the fact is NOT SUPPORTED (INTERVENTION MISMATCH, COMPARATOR MISMATCH). The source also names only specific behaviours (agitation, disruptive behaviours), not \"overall behavioural problems\", which is a minor additional gap.",
+          "excerpts": [
+            "High-quality evidence demonstrates that music therapy significantly reduces depression and anxiety (emotional well-being/mood) and alleviates behavioural symptoms such as agitation and disruptive behaviours at the end of therapy."
+          ],
+          "status": "ok",
+          "input_tokens": 11414,
+          "output_tokens": 402
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "For people with dementia, music-based therapeutic interventions may improve social behaviour at the end of treatment compared to other activities.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with dementia. I: music-based therapeutic interventions. C: other activities. O: social behaviour at end of treatment. Effect: improvement. Certainty: low (\"may improve\"). The source supports P, I, and that social functioning improves with the interventions. The source does not give a comparator, so there is a COMPARATOR MISMATCH: it never says the comparison is against other activities. It also does not tie the social functioning improvement explicitly to the end of treatment, because the \"at the end of therapy\" timing is attached to depression, anxiety, and behavioural symptoms. This is an OUTCOME (time frame) mismatch. The certainty is not a problem, since the source's firmer wording is stronger than \"may\". The missing comparator and unspecified time frame still mean the fact is not fully supported.",
+          "excerpts": [
+            "Social functioning also shows improvement, with interventions facilitating social interaction and reducing isolation, especially in group settings.",
+            "High-quality evidence demonstrates that music therapy significantly reduces depression and anxiety (emotional well-being/mood) and alleviates behavioural symptoms such as agitation and disruptive behaviours at the end of therapy."
+          ],
+          "status": "ok",
+          "input_tokens": 11400,
+          "output_tokens": 426
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "The certainty of the evidence on the effect of music-based therapeutic interventions on anxiety in people with dementia is very low.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT states P: people with dementia; I: music-based therapeutic interventions; O: anxiety; Certainty: very low. The SOURCE TEXT describes the evidence on anxiety as 'high-quality' and says music therapy 'significantly reduces depression and anxiety' at the end of therapy. This is a CERTAINTY MISMATCH and a CONTRADICTION: the ATOMIC FACT claims very low certainty, while the SOURCE TEXT asserts high-quality evidence. Some uncertainty is mentioned for long-term effects and cognition, and the text notes limitations such as heterogeneity and small samples. It never says that the evidence on anxiety is very low certainty. Therefore the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "High-quality evidence demonstrates that music therapy significantly reduces depression and anxiety (emotional well-being/mood) and alleviates behavioural symptoms such as agitation and disruptive behaviours at the end of therapy."
+          ],
+          "status": "ok",
+          "input_tokens": 11400,
+          "output_tokens": 384
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "Music-based therapeutic interventions for people with dementia may have no effects on some emotional, behavioural, social, or cognitive outcomes at the end of treatment.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with dementia. I: music-based therapeutic interventions. O: emotional, behavioural, social, or cognitive outcomes at the end of treatment. Effect: may have no effect on some outcomes (low certainty). The SOURCE TEXT says some meta-analyses find no significant impact on global cognition, but it does not tie this to the end of treatment. The 'at the end of therapy' timing is attached only to the clear benefits for depression, anxiety and behavioural symptoms, which are described as shown by high-quality evidence. Social functioning is said to improve. The SOURCE TEXT does not say that any emotional, behavioural or social outcome had no effect at the end of treatment. Its overall conclusion is that the interventions are effective for these outcomes, which contradicts the 'may have no effects' framing. The cognitive no-effect finding is mixed and has no time frame, so it does not match the ATOMIC FACT's end-of-treatment outcome. This is an OUTCOME MISMATCH and CONTRADICTED in part.",
+          "excerpts": [
+            "However, the evidence for cognitive improvement is inconsistent; while some meta-analyses report moderate benefits for specific domains like verbal fluency and memory, others find no significant impact on global cognition.",
+            "High-quality evidence demonstrates that music therapy significantly reduces depression and anxiety (emotional well-being/mood) and alleviates behavioural symptoms such as agitation and disruptive behaviours at the end of therapy."
+          ],
+          "status": "ok",
+          "input_tokens": 11413,
+          "output_tokens": 529
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "For people with dementia, there was no evidence of long-term effects from music-based therapeutic interventions.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with dementia. I: music-based therapeutic interventions. O: long-term effects. Effect: no evidence of long-term effects (a no-effect claim). The SOURCE TEXT does not say there is no evidence of long-term effects. It reports mixed or variable findings, and some studies show sustained reductions in depression and anxiety for up to eight weeks or three months. That conflicts with a claim of no evidence, so the ATOMIC FACT is CONTRADICTED. The SOURCE TEXT's wording also describes mixed evidence rather than an absence of effect.",
+          "excerpts": [
+            "Regarding the durability of effects at least four weeks after treatment, findings are variable: some studies report sustained reductions in depression and anxiety for up to eight weeks or even three months, whereas others indicate that benefits—particularly for emotional state—may diminish within three weeks without ongoing intervention.",
+            "though evidence for long-term sustained benefits and cognitive improvement is mixed."
+          ],
+          "status": "ok",
+          "input_tokens": 11392,
+          "output_tokens": 359
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "Adverse effects of music-based therapeutic interventions for people with dementia may be rare, although the included studies were inconsistent in their reporting of adverse effects.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: people with dementia. I: music-based therapeutic interventions. O: adverse effects. Effect/Certainty: adverse effects 'may be rare' (low certainty), plus a claim that included studies were inconsistent in reporting adverse effects. The SOURCE TEXT supports the rarity of negative reactions (stated confidently, which is no weaker than 'may be rare'). However, it never says that studies were inconsistent in reporting adverse effects. The only limitations it names are heterogeneity of protocols and small sample sizes, which concern efficacy, not adverse-event reporting. It instead asserts a confident safety conclusion ('multiple sources confirming they are safe'). Because the reporting-inconsistency claim is missing, the ATOMIC FACT is ABSENT in part and CONTRADICTED in tone, so it is NOT SUPPORTED.",
+          "excerpts": [
+            "Safety is a major strength of music-based interventions, with multiple sources confirming they are safe and devoid of the serious adverse events (e.g., sedation, falls) associated with pharmacological treatments; rare negative reactions, such as distress from intrusive music, are transient and easily managed."
+          ],
+          "status": "ok",
+          "input_tokens": 11412,
+          "output_tokens": 425
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "Further research on music-based therapeutic interventions for people with dementia should examine the duration of treatment effects in relation to the overall duration of treatment.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: studies should examine how long treatment effects last in relation to the overall duration of treatment. Its elements are P: people with dementia, I: music-based therapeutic interventions, and O: duration of treatment effects relative to the overall treatment duration. The SOURCE TEXT describes variable findings on the durability of effects and notes limitations such as heterogeneity and small samples. It never says that future research is needed, and it never mentions relating effect duration to treatment duration. A discussion of evidence limitations does not imply a call for specific future research, so the claim is ABSENT.",
+          "excerpts": [
+            "Limitations of the current evidence include high heterogeneity across study protocols (active vs. receptive music) and small sample sizes, which complicate the generalization of long-term efficacy.",
+            "Regarding the durability of effects at least four weeks after treatment, findings are variable"
+          ],
+          "status": "ok",
+          "input_tokens": 11407,
+          "output_tokens": 329
+        },
+        {
+          "fact_index": 8,
+          "atomic_fact": "Further research on music-based therapeutic interventions for people with dementia should relate the duration of treatment effects of these music-based therapeutic interventions to the number of music therapy sessions.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: studies should relate the duration of treatment effects of music-based interventions in people with dementia to the number of music therapy sessions. The SOURCE TEXT does not state that future research is needed and never mentions the number of sessions or dose-response in relation to how long effects last. It only notes variable durability of effects and limitations such as heterogeneity and small sample sizes. Discussing limitations does not imply this specific research recommendation. Therefore, ABSENT.",
+          "excerpts": [
+            "Limitations of the current evidence include high heterogeneity across study protocols (active vs. receptive music) and small sample sizes, which complicate the generalization of long-term efficacy."
+          ],
+          "status": "ok",
+          "input_tokens": 11418,
+          "output_tokens": 265
+        }
+      ]
+    },
+    "10.1002/14651858.CD003511.pub6": {
+      "doi": "10.1002/14651858.CD003511.pub6",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "Progestogen supplementation therapy probably has little to no effect on outcomes in subsequent pregnancies for women with unexplained recurrent miscarriage.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: women with unexplained recurrent miscarriage. I: progestogen supplementation. O: outcomes in subsequent pregnancies. Effect: little to no effect. Certainty: moderate (\"probably\"). The SOURCE TEXT says progestogens \"may modestly reduce pregnancy loss risk in selected settings\", which is a small benefit, not little to no effect. It also describes the evidence as limited and inconsistent, which conveys low certainty rather than the moderate certainty implied by \"probably\". Routine use is described as \"not strongly supported\", but this does not state that there is little or no effect. The SOURCE TEXT also does not restrict itself to unexplained RM. EFFECT MISMATCH, CERTAINTY MISMATCH, and POPULATION MISMATCH (unexplained RM is not specified), so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "current evidence suggests that progestogens may modestly reduce pregnancy loss risk in selected settings, but high-quality randomized data are limited and inconsistent, and benefits appear small relative to harms and costs.",
+            "routine preventive therapy for all RM patients is not strongly supported."
+          ],
+          "status": "ok",
+          "input_tokens": 11165,
+          "output_tokens": 438
+        }
+      ]
+    },
+    "10.1002/14651858.CD003519.pub5": {
+      "doi": "10.1002/14651858.CD003519.pub5",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "Immediate skin-to-skin contact (SSC) after birth is supported for mothers and their healthy full-term and late preterm infants in middle-income and high-income countries, regardless of mode of birth.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: mothers and healthy full-term and late preterm infants, in middle- and high-income countries, regardless of mode of birth. I: immediate SSC after birth. Effect: supported/recommended. The SOURCE TEXT supports routine immediate SSC for healthy newborns and mothers, with evidence in healthy term dyads. However, it never mentions late preterm infants, middle- or high-income country settings, or mode of birth (vaginal vs caesarean). The only setting statement is 'wherever safe monitoring can be ensured', and 'diverse settings' is not specified as income level. These population and scope qualifiers are missing, so the support is narrower than the ATOMIC FACT. POPULATION MISMATCH / ABSENT.",
+          "excerpts": [
+            "Across multiple randomized trials and observational studies in healthy term dyads, initiating immediate skin‑to‑skin contact (SSC) within minutes of birth, and maintaining it at least through the first breastfeed, consistently leads to earlier and more successful latch",
+            "current evidence supports routine immediate SSC for healthy newborns and their mothers wherever safe monitoring can be ensured."
+          ],
+          "status": "ok",
+          "input_tokens": 11813,
+          "output_tokens": 416
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "There is no evidence from low-income countries about the effects of immediate or early skin-to-skin contact after birth between healthy newborn infants and their mothers.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy newborn infants and their mothers, with a focus on low-income countries. I: immediate or early skin-to-skin contact after birth. Effect: no evidence available (a gap claim). The SOURCE TEXT never mentions low-income countries or any lack of evidence from them. It says the direction of effect is consistent \"across diverse settings\", which, if anything, runs against a claim that there is no evidence from such settings. Its listed limitations (small, unblinded, heterogeneous trials, limited follow-up, few immediate vs later comparisons) do not include a lack of low-income country data. The claim is therefore ABSENT and possibly CONTRADICTED.",
+          "excerpts": [
+            "consistent direction of effect across diverse settings",
+            "most trials are small, unblinded, and heterogeneous in timing (exact “immediate” vs “early”), duration, and co‑interventions"
+          ],
+          "status": "ok",
+          "input_tokens": 11797,
+          "output_tokens": 325
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "Skin-to-skin contact between mothers and their healthy full-term and late preterm infants probably promotes exclusive breastfeeding in middle-income and high-income countries.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy full-term and late preterm infants and their mothers, in middle- and high-income countries. I: skin-to-skin contact. O: exclusive breastfeeding. Effect: promotes, with moderate certainty (\"probably\"). The SOURCE TEXT matches on intervention, outcome and direction. Certainty is also compatible, since moderate certainty is stated for early breastfeeding. However, there is a POPULATION MISMATCH. The SOURCE TEXT covers only healthy term dyads, so the late preterm infants in the ATOMIC FACT are not covered. The SOURCE TEXT also never restricts or describes the evidence by country income level (middle- and high-income countries). These population elements are absent, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "Across multiple randomized trials and observational studies in healthy term dyads, initiating immediate skin‑to‑skin contact (SSC) within minutes of birth, and maintaining it at least through the first breastfeed, consistently leads to earlier and more successful latch, higher rates of exclusive breastfeeding at discharge, and modestly better maintenance of any and exclusive breastfeeding over the first months",
+            "so certainty is moderate for early breastfeeding and short‑term physiological benefits but lower for longer‑term effects"
+          ],
+          "status": "ok",
+          "input_tokens": 11804,
+          "output_tokens": 480
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "Immediate or early skin-to-skin contact between mothers and their healthy full-term or late preterm newborn infants in middle-income and high-income countries probably improves infant thermoregulation compared with standard hospital practices.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy full-term or late preterm newborns in middle- and high-income countries. I: immediate or early SSC. C: standard hospital practices. O: infant thermoregulation. Certainty: moderate (\"probably\"). The source matches most elements. SSC is compared with cots or radiant warmers, and it is rated as moderate certainty for short-term physiological benefits. Thermal stability is said to improve. However, the source refers only to \"healthy term dyads\" and \"term newborns\", so late preterm infants are not covered. This is a POPULATION MISMATCH, because the atomic fact adds a population the source does not mention. The source also says nothing about middle-income and high-income countries. It mentions only \"diverse settings\", so the income-level restriction is not reflected. The fact is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "Across multiple randomized trials and observational studies in healthy term dyads, initiating immediate skin‑to‑skin contact (SSC) within minutes of birth...",
+            "term newborns show better thermal stability or reduced hypothermia risk, more stable glucose and cardiorespiratory parameters, and less crying than infants placed in cots or under radiant warmers",
+            "certainty is moderate for early breastfeeding and short‑term physiological benefits but lower for longer‑term effects and precise timing thresholds."
+          ],
+          "status": "ok",
+          "input_tokens": 11819,
+          "output_tokens": 482
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "Skin-to-skin contact between mothers and their healthy full-term and late preterm newborn infants probably improves infant blood glucose levels in middle-income and high-income countries.",
+          "decision": "NOT SUPPORTED",
+          "reason": "PICO/GRADE breakdown: P: healthy full-term AND late preterm newborns and mothers, in middle- and high-income countries. I: skin-to-skin contact. O: infant blood glucose. Effect: improvement. Certainty: moderate (\"probably\"). The SOURCE TEXT matches the intervention, the glucose outcome (\"more stable glucose\") and moderate certainty for short-term physiological benefits. However, it covers only healthy term dyads. Late preterm infants are never mentioned, so the population is narrower than the ATOMIC FACT's. The SOURCE TEXT also does not restrict or describe the evidence by country income level (it says only \"diverse settings\"). The SOURCE TEXT also says \"more stable glucose,\" which is not clearly the same as improved blood glucose levels. This is a POPULATION MISMATCH, with the income-setting restriction ABSENT, so the ATOMIC FACT is NOT SUPPORTED.",
+          "excerpts": [
+            "term newborns show better thermal stability or reduced hypothermia risk, more stable glucose and cardiorespiratory parameters, and less crying than infants placed in cots or under radiant warmers",
+            "certainty is moderate for early breastfeeding and short‑term physiological benefits but lower for longer‑term effects and precise timing thresholds"
+          ],
+          "status": "ok",
+          "input_tokens": 11805,
+          "output_tokens": 483
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "Immediate or early skin-to-skin contact between mothers and their healthy newborn infants may increase infant stabilization as measured by the SCRIP score.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy mother-newborn dyads (matched). I: immediate or early skin-to-skin contact (matched). O: infant stabilization measured by the SCRIP score. Effect and certainty: \"may increase\" (low). The SOURCE TEXT reports better thermal stability, more stable glucose and cardiorespiratory parameters, and less crying with SSC, and rates certainty as moderate for short-term physiological benefits. This supports general physiological stabilization but never mentions the SCRIP score or any composite stabilization score. The specific outcome measure is therefore absent, and the broad physiological findings cannot be treated as equivalent to SCRIP-measured stabilization. OUTCOME MISMATCH / ABSENT.",
+          "excerpts": [
+            "Infant physiological outcomes are generally improved or at least equivalent with SSC: term newborns show better thermal stability or reduced hypothermia risk, more stable glucose and cardiorespiratory parameters, and less crying than infants placed in cots or under radiant warmers"
+          ],
+          "status": "ok",
+          "input_tokens": 11798,
+          "output_tokens": 378
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "The evidence about maternal physiological outcomes of immediate or early skin-to-skin contact between mothers and their healthy full-term or late preterm newborn infants was inconclusive.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy full-term or late preterm newborns and their mothers. I: immediate or early skin-to-skin contact. O: maternal physiological outcomes. Certainty: evidence described as inconclusive (very low or uncertain). The SOURCE TEXT states plainly that mothers experience higher oxytocin release, more effective uterine contraction, and reduced stress and pain. It rates certainty as moderate for short-term physiological benefits and says it supports routine immediate SSC. It does not call the maternal physiological evidence inconclusive. The only gap it mentions for mothers is under-studied maternal mental health. The ATOMIC FACT claims inconclusive evidence while the SOURCE TEXT asserts clear, confident benefits, so it is CONTRADICTED. The late preterm population is also not covered, since the SOURCE TEXT addresses only healthy term dyads.",
+          "excerpts": [
+            "while mothers experience higher oxytocin release, more effective uterine contraction, reduced stress and pain, and more affectionate bonding behaviours (Ferber & Makhoul, 2004; WHO, 2017).",
+            "so certainty is moderate for early breastfeeding and short‑term physiological benefits but lower for longer‑term effects and precise timing thresholds."
+          ],
+          "status": "ok",
+          "input_tokens": 11807,
+          "output_tokens": 457
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "Future research on immediate or early skin-to-skin contact between mothers and their healthy newborn infants should prioritize methodological rigor.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy term newborns and their mothers. I: immediate or early skin-to-skin contact. Claim type: call for future research that prioritizes methodological rigor. The SOURCE TEXT does call for future research, and it asks for large, well-controlled multicentre trials with standardized protocols and long-term follow-up. It also notes limitations of current trials: small, unblinded and heterogeneous. This content is close to the ATOMIC FACT. However, the SOURCE TEXT's call is framed specifically around clarifying optimal timing and duration of immediate versus delayed SSC. It does not say that future research should prioritize methodological rigor in general. The ATOMIC FACT's recommendation is therefore broader and is not stated explicitly. Under the rules, a future-research claim must be stated explicitly, and a description of limitations does not imply it. The SOURCE TEXT's request for well-controlled trials is only partly aligned, so the ATOMIC FACT is NOT SUPPORTED because it is not explicit (ABSENT).",
+          "excerpts": [
+            "However, most trials are small, unblinded, and heterogeneous in timing (exact “immediate” vs “early”), duration, and co‑interventions;",
+            "Large, well‑controlled multicentre trials that explicitly compare immediate versus delayed SSC with standardized protocols and long‑term follow‑up would help clarify optimal timing and duration"
+          ],
+          "status": "ok",
+          "input_tokens": 11792,
+          "output_tokens": 500
+        },
+        {
+          "fact_index": 8,
+          "atomic_fact": "Future research on skin-to-skin contact between mothers and their healthy full-term or late preterm newborn infants should provide clear descriptions of the skin-to-skin contact interventions.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: studies of SSC in healthy full-term or late preterm newborns should clearly describe the SSC interventions. The SOURCE TEXT does call for future trials, but it asks for large multicentre trials comparing immediate vs delayed SSC with standardized protocols and long-term follow-up. It never says that future research should clearly describe or report the SSC interventions. It does note that existing trials are heterogeneous in timing, duration and co-interventions, but it does not call for better descriptions. Standardized protocols are not the same as clear reporting of interventions. The text also covers only healthy term dyads and never mentions late preterm infants. The specific call for future research is therefore ABSENT, and the population is also not matched.",
+          "excerpts": [
+            "Large, well‑controlled multicentre trials that explicitly compare immediate versus delayed SSC with standardized protocols and long‑term follow‑up would help clarify optimal timing and duration"
+          ],
+          "status": "ok",
+          "input_tokens": 11807,
+          "output_tokens": 354
+        },
+        {
+          "fact_index": 9,
+          "atomic_fact": "Future research on immediate or early skin-to-skin contact between mothers and their newborn infants should provide clear descriptions of the standard contact (i.e., care without skin-to-skin contact) used for comparison.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: studies should clearly describe the standard (no-SSC) comparator care. The SOURCE TEXT does call for future research, but on a different topic: trials comparing immediate vs delayed SSC with standardized protocols and long-term follow-up. It never asks for clear descriptions of the standard-care comparator. It only mentions heterogeneity in timing, duration, and co-interventions, and that standard practices \"separate or fully wrap the infant\". A call for this specific research is not stated, so the claim is ABSENT.",
+          "excerpts": [
+            "Large, well‑controlled multicentre trials that explicitly compare immediate versus delayed SSC with standardized protocols and long‑term follow‑up would help clarify optimal timing and duration"
+          ],
+          "status": "ok",
+          "input_tokens": 11815,
+          "output_tokens": 293
+        },
+        {
+          "fact_index": 10,
+          "atomic_fact": "Future research on immediate or early skin-to-skin contact between mothers and their healthy full-term or late preterm newborn infants should carefully select relevant outcomes.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy full-term or late preterm newborns and their mothers. I: immediate or early SSC. Claim: a call for future research to carefully select relevant outcomes. The SOURCE TEXT does call for future research, but it asks for large multicentre trials comparing immediate versus delayed SSC with standardized protocols and long-term follow-up. It never says outcomes should be carefully selected. It notes that maternal mental-health and long-term neurodevelopmental outcomes are under-studied, but that is not an explicit call for careful outcome selection. The SOURCE TEXT also covers only healthy term dyads and does not mention late preterm infants. The specific research recommendation is therefore ABSENT, and the population is narrower than the ATOMIC FACT's.",
+          "excerpts": [
+            "Large, well‑controlled multicentre trials that explicitly compare immediate versus delayed SSC with standardized protocols and long‑term follow‑up would help clarify optimal timing and duration"
+          ],
+          "status": "ok",
+          "input_tokens": 11801,
+          "output_tokens": 358
+        },
+        {
+          "fact_index": 11,
+          "atomic_fact": "Future research on mother–newborn skin-to-skin contact after birth should use reliable measurement tools.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: SSC research should use reliable measurement tools. The SOURCE TEXT does call for future research, but only for large, well-controlled multicentre trials comparing immediate versus delayed SSC, with standardized protocols and long-term follow-up. It never mentions reliable or validated measurement tools. It notes the use of objective physiological measures as a strength of the existing evidence, but that is not a recommendation for future research. Standardized protocols concern how the intervention is delivered, not how outcomes are measured. A future-research call must be stated explicitly, so this one is ABSENT.",
+          "excerpts": [
+            "Large, well‑controlled multicentre trials that explicitly compare immediate versus delayed SSC with standardized protocols and long‑term follow‑up would help clarify optimal timing and duration"
+          ],
+          "status": "ok",
+          "input_tokens": 11781,
+          "output_tokens": 311
+        },
+        {
+          "fact_index": 12,
+          "atomic_fact": "The impact of maternal medications and anesthetics administered around the time of birth, in terms of dose-response and other variables, on outcomes during immediate or early skin-to-skin contact between mothers and their healthy newborn infants is an understudied area.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ATOMIC FACT: it is not an effect claim. It states that the impact of maternal medications and anesthetics around birth (including dose-response and other variables) on outcomes during immediate or early SSC in healthy dyads is understudied. P: mothers and healthy newborns. I/exposure: maternal medications and anesthetics around birth. The SOURCE TEXT names other under-studied areas: maternal mental health, long-term infant neurodevelopmental outcomes, direct comparisons of immediate versus later SSC, and follow-up beyond 3–6 months. It never mentions maternal medications, anesthetics or dose-response of medications as a topic. It mentions only dose–response between SSC duration and breastfeeding success, which is a different matter. The text's only reference to co-interventions is that trials are heterogeneous in them, and that does not say medication effects are understudied. This is ABSENT: the claim cannot be inferred and requires an assumption beyond the source.",
+          "excerpts": [
+            "However, most trials are small, unblinded, and heterogeneous in timing (exact “immediate” vs “early”), duration, and co‑interventions; few directly compare immediate (<10 minutes) with later (hours after birth) SSC, follow‑up beyond 3–6 months is limited, and maternal mental‑health and long‑term infant neurodevelopmental outcomes remain under‑studied"
+          ],
+          "status": "ok",
+          "input_tokens": 11826,
+          "output_tokens": 493
+        },
+        {
+          "fact_index": 13,
+          "atomic_fact": "Biological mechanisms related to skin-to-skin contact between mothers and their healthy newborn infants are an understudied area.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ATOMIC FACT: P: healthy newborns and their mothers. I: skin-to-skin contact. O: biological mechanisms, which are claimed to be understudied (an evidence-gap claim). The SOURCE TEXT says maternal mental-health and long-term neurodevelopmental outcomes are under-studied, and that timing and duration need clarification. These are clinical outcomes and timing questions, not biological mechanisms. The SOURCE TEXT even reports physiological findings (oxytocin release, uterine contraction, thermal stability) as relatively well supported. It never says the biological mechanisms are understudied, so the claim is ABSENT. Topical overlap does not count as support.",
+          "excerpts": [
+            "maternal mental‑health and long‑term infant neurodevelopmental outcomes remain under‑studied",
+            "Large, well‑controlled multicentre trials that explicitly compare immediate versus delayed SSC with standardized protocols and long‑term follow‑up would help clarify optimal timing and duration"
+          ],
+          "status": "ok",
+          "input_tokens": 11788,
+          "output_tokens": 372
+        },
+        {
+          "fact_index": 14,
+          "atomic_fact": "Psychosocial mechanisms related to immediate or early skin-to-skin contact between mothers and their healthy newborn infants are an understudied area.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy newborns and their mothers. I: immediate or early skin-to-skin contact. O: psychosocial mechanisms. Effect/certainty: the claim says this area is understudied. The SOURCE TEXT says that maternal mental-health and long-term infant neurodevelopmental outcomes are under-studied. Those are outcomes, not psychosocial mechanisms. Mechanisms such as bonding and oxytocin are described as findings, and the text does not say they are understudied. Concluding that psychosocial mechanisms are understudied would take an inference the text does not make. The claim is therefore ABSENT, with an OUTCOME MISMATCH.",
+          "excerpts": [
+            "maternal mental‑health and long‑term infant neurodevelopmental outcomes remain under‑studied",
+            "mothers experience higher oxytocin release, more effective uterine contraction, reduced stress and pain, and more affectionate bonding behaviours"
+          ],
+          "status": "ok",
+          "input_tokens": 11796,
+          "output_tokens": 345
+        },
+        {
+          "fact_index": 15,
+          "atomic_fact": "Additional physiological effects of immediate or early skin-to-skin contact between mothers and their healthy newborn infants are an understudied area.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy term mothers and newborns. I: immediate or early skin-to-skin contact. O: additional physiological effects, claimed to be an understudied area (an evidence-gap claim). The SOURCE TEXT says only that maternal mental-health and long-term infant neurodevelopmental outcomes are under-studied. It does not say that additional physiological effects are understudied. It presents physiological outcomes (thermal stability, glucose, cardiorespiratory parameters, oxytocin release, uterine contraction) as fairly well evidenced, with objective measures and moderate certainty for short-term physiological benefits. The under-studied outcomes it names are not physiological effects, so this is an OUTCOME MISMATCH and the claim is ABSENT. The SOURCE TEXT also does not state that more research on physiological effects is needed.",
+          "excerpts": [
+            "maternal mental‑health and long‑term infant neurodevelopmental outcomes remain under‑studied",
+            "Infant physiological outcomes are generally improved or at least equivalent with SSC: term newborns show better thermal stability or reduced hypothermia risk, more stable glucose and cardiorespiratory parameters, and less crying"
+          ],
+          "status": "ok",
+          "input_tokens": 11792,
+          "output_tokens": 429
+        },
+        {
+          "fact_index": 16,
+          "atomic_fact": "Longer-term impacts of immediate or early skin-to-skin contact between mothers and their healthy newborn infants are an understudied area.",
+          "decision": "SUPPORTED",
+          "reason": "P: healthy newborns and their mothers. I: immediate or early skin-to-skin contact. O: longer-term impacts. Certainty/evidence gap: understudied. The SOURCE TEXT says follow-up beyond 3–6 months is limited and that long-term infant neurodevelopmental outcomes and maternal mental health remain under-studied, with lower certainty for longer-term effects. This directly conveys that longer-term impacts of immediate or early SSC in healthy dyads are understudied. The ATOMIC FACT makes no claim about future research, so no explicit call for research is needed. All elements are matched, so the fact is SUPPORTED.",
+          "excerpts": [
+            "follow‑up beyond 3–6 months is limited, and maternal mental‑health and long‑term infant neurodevelopmental outcomes remain under‑studied, so certainty is moderate for early breastfeeding and short‑term physiological benefits but lower for longer‑term effects and precise timing thresholds."
+          ],
+          "status": "ok",
+          "input_tokens": 11792,
+          "output_tokens": 359
+        },
+        {
+          "fact_index": 17,
+          "atomic_fact": "Instances of harm related to immediate or early skin-to-skin contact between mothers and their healthy full-term or late preterm newborn infants after birth should be recorded.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a recommendation that instances of harm from immediate or early SSC in healthy full-term or late preterm newborns should be recorded. It covers P: healthy full-term or late preterm newborns and their mothers. I: immediate or early SSC. O: harm events, to be recorded. The SOURCE TEXT never calls for recording or reporting harms or adverse events. It only mentions safe monitoring and calls for trials comparing immediate with delayed SSC. It also covers only healthy term dyads, with no mention of late preterm infants. The SOURCE TEXT does not say that harm instances should be recorded, so the claim is ABSENT. This is also a POPULATION MISMATCH, because late preterm infants are not covered.",
+          "excerpts": [
+            "Large, well‑controlled multicentre trials that explicitly compare immediate versus delayed SSC with standardized protocols and long‑term follow‑up would help clarify optimal timing and duration, but current evidence supports routine immediate SSC for healthy newborns and their mothers wherever safe monitoring can be ensured."
+          ],
+          "status": "ok",
+          "input_tokens": 11801,
+          "output_tokens": 397
+        },
+        {
+          "fact_index": 18,
+          "atomic_fact": "The World Health Organization and UNICEF recommend immediate, uninterrupted skin-to-skin contact between a mother and her newborn infant as the standard of care after birth.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ATOMIC FACT: it makes a recommendation claim. The WHO and UNICEF recommend immediate, uninterrupted SSC between mother and newborn as the standard of care after birth. The SOURCE TEXT says that \"current evidence supports routine immediate SSC for healthy newborns and their mothers wherever safe monitoring can be ensured.\" It cites a WHO 2017 guideline as an evidence source. It never states that WHO or UNICEF recommend SSC as the standard of care, and UNICEF is not mentioned at all. It also does not say the contact should be \"uninterrupted\": it mentions SSC maintained \"at least through the first breastfeed\". Support for routine SSC does not entail an organizational recommendation, and the extra details (UNICEF, standard of care, uninterrupted) would be inferred. This is ABSENT.",
+          "excerpts": [
+            "current evidence supports routine immediate SSC for healthy newborns and their mothers wherever safe monitoring can be ensured.",
+            "the WHO guideline “Protecting, promoting and supporting breastfeeding in facilities providing maternity and newborn services” (WHO, 2017)."
+          ],
+          "status": "ok",
+          "input_tokens": 11804,
+          "output_tokens": 423
+        },
+        {
+          "fact_index": 19,
+          "atomic_fact": "Randomizing healthy mother–newborn infant pairs to be separated instead of receiving immediate or early skin-to-skin contact after birth may no longer be justifiable.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: healthy mother–newborn pairs. I: immediate or early SSC. C: separation. The claim is an ethical/methodological one: randomizing pairs to separation may no longer be justifiable. The SOURCE TEXT supports routine immediate SSC for healthy newborns and reports beneficial effects. However, it never says that randomizing dyads to separation is unjustifiable or unethical. It actually calls for further trials comparing immediate vs delayed SSC, and says that effects of later SSC are still beneficial. Reaching the ATOMIC FACT's conclusion requires extra inference about research ethics. This is ABSENT.",
+          "excerpts": [
+            "current evidence supports routine immediate SSC for healthy newborns and their mothers wherever safe monitoring can be ensured.",
+            "Large, well‑controlled multicentre trials that explicitly compare immediate versus delayed SSC with standardized protocols and long‑term follow‑up would help clarify optimal timing and duration"
+          ],
+          "status": "ok",
+          "input_tokens": 11804,
+          "output_tokens": 360
+        }
+      ]
+    },
+    "10.1002/14651858.CD003594.pub7": {
+      "doi": "10.1002/14651858.CD003594.pub7",
+      "facts": [
+        {
+          "fact_index": 0,
+          "atomic_fact": "In children with idiopathic steroid-resistant nephrotic syndrome, calcineurin inhibitors may increase the likelihood of complete remission compared with placebo or no treatment.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children with idiopathic (non-genetic) SRNS, matched by 'non-genetic SRNS patients'. I: calcineurin inhibitors, matched. C: placebo or no treatment. O: complete remission. Effect: increased likelihood. Certainty: low ('may'). The SOURCE TEXT reports remission in about 70% of non-genetic SRNS patients on CNIs, but it does not compare CNIs with placebo or no treatment. This is a COMPARATOR MISMATCH. It also does not say 'complete' remission, which is an OUTCOME MISMATCH, because 'remission' could include partial remission. The statement that the evidence is 'particularly strong' for CNIs does not supply the missing comparator or the specific outcome. The ATOMIC FACT is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "Calcineurin inhibitors, particularly tacrolimus combined with low-dose corticosteroids, form the first-line immunosuppressive therapy, achieving remission in approximately 70 percent of non-genetic SRNS patients",
+            "with particularly strong evidence restricted to calcineurin inhibitors and rituximab maintenance therapy."
+          ],
+          "status": "ok",
+          "input_tokens": 11753,
+          "output_tokens": 434
+        },
+        {
+          "fact_index": 1,
+          "atomic_fact": "In children with idiopathic steroid-resistant nephrotic syndrome, calcineurin inhibitors may increase the likelihood of partial remission compared with placebo or no treatment.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children with idiopathic (non-genetic) SRNS. I: calcineurin inhibitors. C: placebo or no treatment. O: partial remission. Effect: increased likelihood. Certainty: low (\"may\"). The SOURCE TEXT says CNIs (tacrolimus plus low-dose corticosteroids) achieve remission in about 70% of non-genetic SRNS patients, but it gives no placebo or no-treatment comparison, so there is a COMPARATOR MISMATCH. It also does not separate partial remission from remission overall, so there is an OUTCOME MISMATCH. Its mention of strong evidence for CNIs does not supply the missing comparator or outcome. The ATOMIC FACT is therefore NOT SUPPORTED.",
+          "excerpts": [
+            "Calcineurin inhibitors, particularly tacrolimus combined with low-dose corticosteroids, form the first-line immunosuppressive therapy, achieving remission in approximately 70 percent of non-genetic SRNS patients"
+          ],
+          "status": "ok",
+          "input_tokens": 11753,
+          "output_tokens": 380
+        },
+        {
+          "fact_index": 2,
+          "atomic_fact": "In children with idiopathic steroid-resistant nephrotic syndrome, treatment with calcineurin inhibitors may increase the likelihood of achieving complete remission compared with treatment with cyclophosphamide.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children with idiopathic (non-genetic) SRNS. I: calcineurin inhibitors. C: cyclophosphamide. O: complete remission. Effect: increased likelihood, with low certainty (\"may\"). The SOURCE TEXT says calcineurin inhibitors achieve remission in about 70% of non-genetic SRNS patients and are first-line therapy. It never mentions cyclophosphamide, so there is no comparison and no comparative effect. It also does not specify complete remission. This is a COMPARATOR MISMATCH, and the claim is also ABSENT, because the source gives no comparative evidence on calcineurin inhibitors against cyclophosphamide.",
+          "excerpts": [
+            "Calcineurin inhibitors, particularly tacrolimus combined with low-dose corticosteroids, form the first-line immunosuppressive therapy, achieving remission in approximately 70 percent of non-genetic SRNS patients"
+          ],
+          "status": "ok",
+          "input_tokens": 11764,
+          "output_tokens": 351
+        },
+        {
+          "fact_index": 3,
+          "atomic_fact": "In children with idiopathic steroid-resistant nephrotic syndrome, treatment with calcineurin inhibitors may increase the likelihood of partial remission compared with treatment with cyclophosphamide.",
+          "decision": "NOT SUPPORTED",
+          "reason": "ABSENT / COMPARATOR MISMATCH / OUTCOME MISMATCH. The ATOMIC FACT's elements are: P = children with idiopathic SRNS; I = calcineurin inhibitors; C = cyclophosphamide; O = partial remission; Effect = increased likelihood; Certainty = low (\"may\"). The SOURCE TEXT describes CNIs as first-line therapy with about 70% remission in non-genetic SRNS, but it has no head-to-head comparison with cyclophosphamide, and cyclophosphamide is never mentioned. It also does not report partial remission as a separate outcome. The text only supports CNI efficacy in general, not superiority over cyclophosphamide for partial remission.",
+          "excerpts": [
+            "Calcineurin inhibitors, particularly tacrolimus combined with low-dose corticosteroids, form the first-line immunosuppressive therapy, achieving remission in approximately 70 percent of non-genetic SRNS patients"
+          ],
+          "status": "ok",
+          "input_tokens": 11761,
+          "output_tokens": 369
+        },
+        {
+          "fact_index": 4,
+          "atomic_fact": "For non–calcineurin inhibitor regimens used in children with idiopathic steroid-resistant nephrotic syndrome, it is unclear whether these non–calcineurin inhibitor interventions alter clinical outcomes.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children with idiopathic SRNS. I: non-CNI regimens. Certainty/effect: unclear whether they alter clinical outcomes (very low certainty/uncertain). The SOURCE TEXT says evidence for most interventions is limited, but it also asserts clear conclusions about non-CNI options. It describes mycophenolate, rituximab with maintenance and methylprednisolone as \"important options\", and says rituximab maintenance has strong evidence and reduced relapse rates from 2.1 to 0.2 per year. It also says combination immunosuppression \"appear[s] superior\". It does not say it is unclear whether non-CNI interventions alter clinical outcomes. It also does not specify idiopathic SRNS. The claim of general uncertainty about non-CNI regimens is therefore CONTRADICTED in part and otherwise ABSENT.",
+          "excerpts": [
+            "The evidence quality for most interventions is limited by small study sizes and heterogeneous SRNS populations, with particularly strong evidence restricted to calcineurin inhibitors and rituximab maintenance therapy.",
+            "Second-line and adjunctive therapies including mycophenolate mofetil, rituximab combined with maintenance immunosuppression, and high-dose methylprednisolone pulse therapy offer important options for CNI-refractory disease"
+          ],
+          "status": "ok",
+          "input_tokens": 11768,
+          "output_tokens": 479
+        },
+        {
+          "fact_index": 5,
+          "atomic_fact": "The certainty of the evidence for non–calcineurin inhibitor regimens used in children with idiopathic steroid-resistant nephrotic syndrome is low.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children with idiopathic SRNS. I: non-calcineurin inhibitor regimens. Certainty: low. The SOURCE TEXT says evidence quality for 'most interventions' is limited, and that strong evidence is restricted to CNIs and rituximab maintenance therapy. It never says the certainty for non-CNI regimens is low. Rituximab maintenance is a non-CNI regimen, and the text calls its evidence strong, which conflicts with the claim. The text also gives no GRADE-style rating and does not restrict its statements to idiopathic SRNS. The claim is therefore not directly supported (ABSENT, with partial CERTAINTY MISMATCH/CONTRADICTED).",
+          "excerpts": [
+            "The evidence quality for most interventions is limited by small study sizes and heterogeneous SRNS populations, with particularly strong evidence restricted to calcineurin inhibitors and rituximab maintenance therapy."
+          ],
+          "status": "ok",
+          "input_tokens": 11746,
+          "output_tokens": 351
+        },
+        {
+          "fact_index": 6,
+          "atomic_fact": "Future randomised controlled trials evaluating non–calcineurin inhibitor regimens for children with idiopathic steroid-resistant nephrotic syndrome should be adequately powered.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: RCTs of non-CNI regimens in children with idiopathic SRNS should be adequately powered. The SOURCE TEXT notes that evidence is limited by small study sizes and lists evidence gaps. It never says that future randomised trials are needed, nor that they should be adequately powered. Per the criteria, a discussion of evidence limitations does not imply a call for specific future research, so the claim is ABSENT.",
+          "excerpts": [
+            "The evidence quality for most interventions is limited by small study sizes and heterogeneous SRNS populations, with particularly strong evidence restricted to calcineurin inhibitors and rituximab maintenance therapy.",
+            "Critical evidence gaps remain regarding optimal sequencing of therapies, duration of immunosuppression, and the role of emerging agents targeting complement and other novel pathways in improving long-term renal survival."
+          ],
+          "status": "ok",
+          "input_tokens": 11754,
+          "output_tokens": 335
+        },
+        {
+          "fact_index": 7,
+          "atomic_fact": "Future randomised controlled trials evaluating non-calcineurin inhibitor regimens for children with idiopathic steroid-resistant nephrotic syndrome should be well designed.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: future RCTs of non-calcineurin inhibitor regimens in children with idiopathic SRNS should be well designed. The SOURCE TEXT notes evidence limitations (small study sizes, heterogeneous populations) and evidence gaps, but it never says that future randomised trials are needed or that they should be well designed. It also does not discuss non-CNI regimens as a group, and it does not restrict the population to idiopathic SRNS. Evidence limitations in an area do not imply a call for future research there, so the claim is ABSENT.",
+          "excerpts": [
+            "The evidence quality for most interventions is limited by small study sizes and heterogeneous SRNS populations, with particularly strong evidence restricted to calcineurin inhibitors and rituximab maintenance therapy.",
+            "Critical evidence gaps remain regarding optimal sequencing of therapies, duration of immunosuppression, and the role of emerging agents targeting complement and other novel pathways in improving long-term renal survival."
+          ],
+          "status": "ok",
+          "input_tokens": 11752,
+          "output_tokens": 375
+        },
+        {
+          "fact_index": 8,
+          "atomic_fact": "Steroid-resistant nephrotic syndrome in children with idiopathic nephrotic syndrome represents a spectrum of diseases in children.",
+          "decision": "NOT SUPPORTED",
+          "reason": "P: children with steroid-resistant nephrotic syndrome (idiopathic nephrotic syndrome). The ATOMIC FACT is a background claim that SRNS represents a spectrum of diseases. The SOURCE TEXT calls SRNS a complex management challenge and mentions heterogeneous SRNS populations and different subtypes (minimal change disease, FSGS, genetic mutations). However, it never states that SRNS is a spectrum of diseases. It also says nothing about idiopathic nephrotic syndrome. Heterogeneity of study populations is not the same as SRNS being a disease spectrum, so supporting the claim would need extra inference. ABSENT.",
+          "excerpts": [
+            "The management of steroid-resistant nephrotic syndrome in children represents a complex clinical challenge requiring individualized, multimodal approaches balancing efficacy against toxicity.",
+            "The evidence quality for most interventions is limited by small study sizes and heterogeneous SRNS populations"
+          ],
+          "status": "ok",
+          "input_tokens": 11741,
+          "output_tokens": 363
+        },
+        {
+          "fact_index": 9,
+          "atomic_fact": "Future research on treatments for steroid-resistant nephrotic syndrome in children should enrol children from better-defined groups of people with steroid-resistant nephrotic syndrome.",
+          "decision": "NOT SUPPORTED",
+          "reason": "The ATOMIC FACT is a call for future research: studies should enrol children from better-defined SRNS groups. The SOURCE TEXT notes that evidence is limited by heterogeneous SRNS populations and lists evidence gaps (sequencing, duration of immunosuppression, emerging agents). It never says that future trials should enrol better-defined or less heterogeneous populations. A limitation in area X does not imply a call for research in area X, so the recommendation is ABSENT.",
+          "excerpts": [
+            "The evidence quality for most interventions is limited by small study sizes and heterogeneous SRNS populations, with particularly strong evidence restricted to calcineurin inhibitors and rituximab maintenance therapy.",
+            "Critical evidence gaps remain regarding optimal sequencing of therapies, duration of immunosuppression, and the role of emerging agents targeting complement and other novel pathways in improving long-term renal survival."
+          ],
+          "status": "ok",
+          "input_tokens": 11751,
+          "output_tokens": 340
+        }
+      ]
+    }
+  }
+}

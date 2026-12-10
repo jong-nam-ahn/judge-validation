@@ -1,0 +1,46 @@
+Run: precision_gradepico_fewshot_gpt-6-luna_none
+129 facts; 0 already judged, 129 to do
+precision_gradepico_fewshot_gpt-6-luna_none:   0%|          | 0/129 [00:00<?, ?it/s]precision_gradepico_fewshot_gpt-6-luna_none:   1%|          | 1/129 [00:03<07:55,  3.71s/it]precision_gradepico_fewshot_gpt-6-luna_none:   2%|▏         | 3/129 [00:03<02:14,  1.06s/it]precision_gradepico_fewshot_gpt-6-luna_none:   3%|▎         | 4/129 [00:04<01:44,  1.20it/s]precision_gradepico_fewshot_gpt-6-luna_none:   4%|▍         | 5/129 [00:05<01:47,  1.15it/s]precision_gradepico_fewshot_gpt-6-luna_none:   5%|▍         | 6/129 [00:06<01:52,  1.09it/s]precision_gradepico_fewshot_gpt-6-luna_none:   5%|▌         | 7/129 [00:06<01:32,  1.31it/s]precision_gradepico_fewshot_gpt-6-luna_none:   6%|▌         | 8/129 [00:06<01:07,  1.79it/s]precision_gradepico_fewshot_gpt-6-luna_none:   7%|▋         | 9/129 [00:08<01:38,  1.21it/s]precision_gradepico_fewshot_gpt-6-luna_none:   8%|▊         | 10/129 [00:08<01:19,  1.49it/s]precision_gradepico_fewshot_gpt-6-luna_none:   9%|▉         | 12/129 [00:09<00:53,  2.19it/s]precision_gradepico_fewshot_gpt-6-luna_none:  10%|█         | 13/129 [00:10<01:16,  1.51it/s]precision_gradepico_fewshot_gpt-6-luna_none:  11%|█         | 14/129 [00:11<01:25,  1.35it/s]precision_gradepico_fewshot_gpt-6-luna_none:  12%|█▏        | 16/129 [00:12<01:06,  1.69it/s]precision_gradepico_fewshot_gpt-6-luna_none:  14%|█▍        | 18/129 [00:13<01:12,  1.52it/s]precision_gradepico_fewshot_gpt-6-luna_none:  15%|█▍        | 19/129 [00:14<01:16,  1.43it/s]precision_gradepico_fewshot_gpt-6-luna_none:  16%|█▋        | 21/129 [00:14<00:49,  2.19it/s]precision_gradepico_fewshot_gpt-6-luna_none:  17%|█▋        | 22/129 [00:15<00:57,  1.86it/s]precision_gradepico_fewshot_gpt-6-luna_none:  18%|█▊        | 23/129 [00:16<01:11,  1.49it/s]precision_gradepico_fewshot_gpt-6-luna_none:  19%|█▊        | 24/129 [00:16<01:01,  1.71it/s]precision_gradepico_fewshot_gpt-6-luna_none:  19%|█▉        | 25/129 [00:17<00:58,  1.77it/s]precision_gradepico_fewshot_gpt-6-luna_none:  19%|█▉        | 25/129 [00:17<01:14,  1.40it/s]
+Traceback (most recent call last):
+  File "/home/jongnam-hayoung/projects/epistemic-inertia/epistemic_lag/validate/gold_standard/code/oneway_fact_support.py", line 246, in main
+    for fut in tqdm(as_completed(futures), total=len(futures), desc=stem):
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/site-packages/tqdm/std.py", line 1187, in __iter__
+    for obj in iterable:
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/concurrent/futures/_base.py", line 243, in as_completed
+    waiter.event.wait(wait_timeout)
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/threading.py", line 629, in wait
+    signaled = self._cond.wait(timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/threading.py", line 327, in wait
+    waiter.acquire()
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jongnam-hayoung/projects/epistemic-inertia/epistemic_lag/validate/gold_standard/code/oneway_fact_support.py", line 257, in <module>
+    main()
+  File "/home/jongnam-hayoung/projects/epistemic-inertia/epistemic_lag/validate/gold_standard/code/oneway_fact_support.py", line 242, in main
+    with jsonl_path.open("a", encoding="utf-8") as out_f, ThreadPoolExecutor(
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/concurrent/futures/_base.py", line 647, in __exit__
+    self.shutdown(wait=True)
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/concurrent/futures/thread.py", line 235, in shutdown
+    t.join()
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/threading.py", line 1119, in join
+    self._wait_for_tstate_lock()
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Exception ignored in: <module 'threading' from '/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/threading.py'>
+Traceback (most recent call last):
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/threading.py", line 1560, in _shutdown
+    atexit_call()
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/concurrent/futures/thread.py", line 31, in _python_exit
+    t.join()
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/threading.py", line 1119, in join
+    self._wait_for_tstate_lock()
+  File "/home/jongnam-hayoung/miniconda3/envs/epistemic/lib/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt: 

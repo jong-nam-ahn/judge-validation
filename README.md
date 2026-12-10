@@ -22,12 +22,13 @@ epistemic_lag/validate/gold_standard/
   run_oneway_grid.py            entry point: prompt x model x effort grid, then score
   code/                         judging, scoring and table scripts (--task precision|recall)
   data/<task>/                  physician annotations and the gold sets built from them
+  runs/<task>/                  raw judge outputs and logs for every run
   tables/<task>/                scores (CSV) and tables/figures (.tex/.png)
   sciconbench_temperature/      recall judge at T=0.2 vs T=1.0 using SciConBench's own judge code
 ```
 
-Raw judge outputs for the main grid (`gold_standard/runs/`, about 150 MB) are not included.
-The scores in `tables/` were computed from them.
+Raw judge outputs for every run are in `gold_standard/runs/<task>/` (`*_judgments.jsonl`,
+`*_results.json`, `logs/`); the scores in `tables/` were computed from them.
 
 ## Setup
 
